@@ -12,12 +12,13 @@ void drawVGA(double circle_x, double circle_y, double circle_r, double angle, do
     settextjustify(LEFT_TEXT, TOP_TEXT);
     
     {
-
-    }
+        angle = (angle - 5) * M_PI / 130;
+        angle2 = angle2 * 31 * M_PI / 240;
+    }//电流，压力转换公式
 
     g2(circle_x, circle_y, circle_r);//图形
-    leftzhizhen(circle_x, circle_y, circle_r, 0);//左指针
-    rightzhizhen(circle_x, circle_y, circle_r, 0);//右指针
+    leftzhizhen(circle_x, circle_y, circle_r, angle);//左指针
+    rightzhizhen(circle_x, circle_y, circle_r, angle2);//右指针
     cover(circle_x, circle_y, circle_r);
 
 
@@ -175,6 +176,7 @@ void drawScale1(double circle_x, double circle_y,double circle_r) {
         setlinewidth(circle_r / 200 * 7);//大线条粗细
         ege_line(x1,y1,x2,y2);
     }
+    
 }
 
 // 绘制右边刻度
@@ -187,6 +189,15 @@ void drawScale2(double circle_x, double circle_y, double circle_r) {
         int x2 = (circle_x + circle_r * 0.75) + circle_r / 1.65 * cos(rad);
         int y2 = circle_y + circle_r / 1.65 * sin(rad);
         setlinewidth(circle_r / 200 * 7);//大线条粗细
+        ege_line(x1, y1, x2, y2);
+    }
+    for (int i = 1; i <= 3; i++) {
+        double rad = (i * -22.5 - 146.25) * M_PI / 180;
+        int x1 = (circle_x + circle_r * 0.75) + circle_r * 0.72 * cos(rad);
+        int y1 = circle_y + circle_r * 0.72 * sin(rad);
+        int x2 = (circle_x + circle_r * 0.75) + circle_r / 1.65 * cos(rad);
+        int y2 = circle_y + circle_r / 1.65 * sin(rad);
+        setlinewidth(circle_r / 200 * 4);//大线条粗细
         ege_line(x1, y1, x2, y2);
     }
 }

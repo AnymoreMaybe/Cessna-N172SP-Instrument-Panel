@@ -12,8 +12,8 @@ void drawOTP(double circle_x, double circle_y, double circle_r, double angle,dou
 
 
     {
-        angle = -7 * angle * M_PI / 2025 + 497 * M_PI / 810;
-        angle2 = angle * M_PI / 225 + 457 * M_PI / 360;
+        angle = (angle - 173) * -7 * M_PI / 2025;
+        angle2 = (angle2 - 68) * 31 * M_PI / 5400;
     }//转换公式
 
     g3(circle_x, circle_y, circle_r);//图形
