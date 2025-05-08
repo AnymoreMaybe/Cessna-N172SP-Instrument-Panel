@@ -29,7 +29,7 @@ const int segments[7][4] = {
         {5, 23, 25, 23}    // 段g（中间横线）
 };
 
-void drawDCO(float CENTER_X_BASE, float CENTER_Y_BASE, float  DIAL_RADIUS_BASE) {
+void drawCNM(float CENTER_X_BASE, float CENTER_Y_BASE, float  DIAL_RADIUS_BASE) {
     double dialRadius = DIAL_RADIUS_BASE;
     double centerX = CENTER_X_BASE;
     double centerY = CENTER_Y_BASE;

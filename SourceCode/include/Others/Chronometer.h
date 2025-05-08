@@ -7,7 +7,7 @@
 #include <math.h>
 #include <time.h>
 
-void drawDCO(float CENTER_X_BASE, float CENTER_Y_BASE, float  DIAL_RADIUS_BASE);
+void drawCNM(float CENTER_X_BASE, float CENTER_Y_BASE, float  DIAL_RADIUS_BASE);
 void get_time(int* h, int* m, int* s);
 double updateinput1(double current_heading);
 void outerCircle1(double centerX, double centerY, double dialRadius);
