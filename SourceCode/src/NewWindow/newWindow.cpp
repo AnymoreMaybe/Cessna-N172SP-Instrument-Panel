@@ -208,7 +208,7 @@ void newWindow(double x, double y, int current_offset_x, int current_offset_y, f
         && y > vor1_y - vor1_size
         && y < vor1_y + vor1_size) {
 
-        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\VS.exe\"");
+        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\VOR1.exe\"");
         // 创建进程
         BOOL success = CreateProcess(
             NULL,           // 应用程序名（从命令行解析）
@@ -239,7 +239,7 @@ void newWindow(double x, double y, int current_offset_x, int current_offset_y, f
         && y > vor2_y - vor2_size
         && y < vor2_y + vor2_size) {
 
-        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\VS.exe\"");
+        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\VOR2.exe\"");
         // 创建进程
         BOOL success = CreateProcess(
             NULL,           // 应用程序名（从命令行解析）
@@ -270,7 +270,7 @@ void newWindow(double x, double y, int current_offset_x, int current_offset_y, f
         && y > adf_y - adf_size
         && y < adf_y + adf_size) {
 
-        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\VS.exe\"");
+        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\ADF.exe\"");
         // 创建进程
         BOOL success = CreateProcess(
             NULL,           // 应用程序名（从命令行解析）
@@ -293,6 +293,64 @@ void newWindow(double x, double y, int current_offset_x, int current_offset_y, f
         //Sleep(50);
     }
 
-    //
+    //PHI 仪表(引擎转速表)
+    auto [phi_x, phi_y, phi_size] = calcInstrumentParams(1763.0f, 1248.0f, 171.0f);
+    if (x > phi_x - phi_size
+        && x < phi_x + phi_size
+        && y > phi_y - phi_size
+        && y < phi_y + phi_size) {
+
+        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\PHI.exe\"");
+        // 创建进程
+        BOOL success = CreateProcess(
+            NULL,           // 应用程序名（从命令行解析）
+            szCommandLine,  // 命令行参数
+            NULL,           // 进程安全属性
+            NULL,           // 线程安全属性
+            FALSE,          // 不继承句柄
+            0,              // 无特殊标志
+            NULL,           // 使用父进程环境变量
+            NULL,           // 使用父进程工作目录
+            &si,            // 启动信息
+            &pi             // 进程信息
+        );
+
+        // 关闭句柄（必须）
+        // 关闭新进程的句柄，释放系统资源（整个进程）
+        CloseHandle(pi.hProcess);
+        // 关闭新进程主线程的句柄，释放系统资源（进程里的线程）
+        CloseHandle(pi.hThread);
+        //Sleep(50);
+    }
+
+    // FUI(油量表)
+    auto [fu_x, fu_y, fq_size] = calcInstrumentParams(232.0f, 786.0f, 111.0f);
+    if (x > fu_x - fq_size
+        && x < fu_x + fq_size
+        && y > fu_y - fq_size
+        && y < fu_y + fq_size) {
+
+        TCHAR szCommandLine[] = TEXT("\"..\\Bin\\x64\\Release\\VS.exe\"");
+        // 创建进程
+        BOOL success = CreateProcess(
+            NULL,           // 应用程序名（从命令行解析）
+            szCommandLine,  // 命令行参数
+            NULL,           // 进程安全属性
+            NULL,           // 线程安全属性
+            FALSE,          // 不继承句柄
+            0,              // 无特殊标志
+            NULL,           // 使用父进程环境变量
+            NULL,           // 使用父进程工作目录
+            &si,            // 启动信息
+            &pi             // 进程信息
+        );
+
+        // 关闭句柄（必须）
+        // 关闭新进程的句柄，释放系统资源（整个进程）
+        CloseHandle(pi.hProcess);
+        // 关闭新进程主线程的句柄，释放系统资源（进程里的线程）
+        CloseHandle(pi.hThread);
+        //Sleep(50);
+    }
 
 }
