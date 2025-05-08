@@ -8,7 +8,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(SolutionDir)\SourceCode\include\Instruments;$(SolutionDir)\SourceCode\include\xplaneConnect;$(SolutionDir)\SourceCode\include\Thread;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)\SourceCode\include\Others;$(SolutionDir)\SourceCode\include\Instruments;$(SolutionDir)\SourceCode\include\xplaneConnect;$(SolutionDir)\SourceCode\include\Thread;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>NotSet</SubSystem>
