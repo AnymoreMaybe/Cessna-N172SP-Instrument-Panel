@@ -259,7 +259,7 @@ void buttonhi(double width, double height, double radius)
     ege_fillcircle(width / 2 - 0.91 * radius, height / 2 + 1 * radius, radius * 0.1641025);//32
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setcolor(EGERGB(180, 180, 180));
-    setfont(17, 7, "Arial", 0, 0, 600, 0, 0, 0, 0);
+    setfont(radius*0.087179487, radius*0.035897435, "Arial", 0, 0, radius*3.07692307, 0, 0, 0, 0);//17 7 600
     setbkmode(TRANSPARENT);
     outtextxy(width / 2 - 0.91 * radius, height / 2 + 1 * radius + radius * 0.0358974, "PUSH");
 
@@ -310,7 +310,7 @@ void buttonhi(double width, double height, double radius)
     ege_fillcircle(width / 2 + 0.91 * radius, height / 2 + 1 * radius, radius * 0.1641025);
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setcolor(EGERGB(200, 75, 42));
-    setfont(18, 7, "Arial", 0, 0, 600, 0, 0, 0, 0);
+    setfont(radius*0.0923076923, radius * 0.035897435, "Arial", 0, 0, radius * 3.07692307, 0, 0, 0, 0);// 18 7 600
     setbkmode(TRANSPARENT);
     outtextxy(width / 2 + 0.91 * radius + radius * 0.0102564, height / 2 + 1 * radius + radius * 0.035897, "HDG");//2  7
 
@@ -417,9 +417,9 @@ void scale(double width, double height, double radius, double current_heading)
         LOGFONT f;
 
         getfont(&f);
-        setfont(20, 0, "Arial");
+        setfont(radius*0.102564102, 0, "Arial");//20
         f.lfHeight = radius * 0.188; // 设置字体高度//45
-        f.lfWeight = 8000;// 设置字体粗细//8000
+        f.lfWeight = radius*41.0256;// 设置字体粗细//8000
         f.lfQuality = PROOF_QUALITY;
         f.lfPitchAndFamily = FF_DECORATIVE;
         f.lfEscapement = -(actual_angle + 90.0) * 10;
@@ -434,7 +434,7 @@ void scale(double width, double height, double radius, double current_heading)
             y1 = height / 2 + radius * 0.92916 * sin(PI / 180 * actual_angle);
             x2 = width / 2 + (radius * 0.92916 - radius * 0.14583) * cos(PI / 180 * actual_angle);//（223-35）
             y2 = height / 2 + (radius * 0.92916 - radius * 0.14583) * sin(PI / 180 * actual_angle);
-            setlinewidth(4);
+            setlinewidth(radius*0.0205128);//4
             ege_line(x1, y1, x2, y2);
 
             setfont(&f);
@@ -514,7 +514,7 @@ void scale(double width, double height, double radius, double current_heading)
             x2 = width / 2 + (radius * 0.92916 - radius * 0.10416) * cos(PI / 180 * actual_angle);//（223-25）
             y2 = height / 2 + (radius * 0.92916 - radius * 0.10416) * sin(PI / 180 * actual_angle);
             setlinewidth(4);
-            setlinewidth(2);
+            setlinewidth(radius*0.01025641);//2
             ege_line(x1, y1, x2, y2);
         }
         else if (i % 5 == 0)
@@ -524,7 +524,7 @@ void scale(double width, double height, double radius, double current_heading)
             x2 = width / 2 + (radius * 0.92916 - radius * 0.0625) * cos(PI / 180 * actual_angle);//（223-15）
             y2 = height / 2 + (radius * 0.92916 - radius * 0.0625) * sin(PI / 180 * actual_angle);
             setlinewidth(4);
-            setlinewidth(2);
+            setlinewidth(radius * 0.01025641);
             ege_line(x1, y1, x2, y2);
         }
 
