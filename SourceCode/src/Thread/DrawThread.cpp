@@ -98,7 +98,7 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
 
             // VGA
             auto [vga_x, vga_y, vga_size] = calcInstrumentParams(533.0f, 1101.0f, 120.0f);
-            drawVGA(vga_x, vga_y, vga_size, 0, 0);
+            drawVGA(vga_x, vga_y, vga_size, sharedData.I, sharedData.pressure);
 
             // OTP
             auto [otp_x, otp_y, otp_size] = calcInstrumentParams(232.0f, 1101.0f, 120.0f);
