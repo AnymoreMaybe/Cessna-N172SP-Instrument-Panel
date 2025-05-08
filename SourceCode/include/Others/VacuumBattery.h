@@ -11,7 +11,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-void drawVGA(double circle_x, double circle_y, double circle_r, double angle, double angle2);
+void drawVBT(double circle_x, double circle_y, double circle_r, double angle, double angle2);
 void g2(double circle_x, double circle_y, double circle_r);
 void drawScale1(double circle_x, double circle_y,double circle_r);
 void drawScale2(double circle_x, double circle_y, double circle_r);

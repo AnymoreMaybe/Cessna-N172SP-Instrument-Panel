@@ -97,9 +97,9 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
             auto [ff_x, ff_y, ff_size] = calcInstrumentParams(533.0f, 786.0f, 111.0f);
             drawTFF(ff_x, ff_y, ff_size, 0);
 
-            // VGA(电流压力）
-            auto [vga_x, vga_y, vga_size] = calcInstrumentParams(533.0f, 1101.0f, 120.0f);
-            drawVGA(vga_x, vga_y, vga_size, sharedData.I, sharedData.pressure);
+            // VBT(电流压力）
+            auto [vbt_x, vbt_y, vbt_size] = calcInstrumentParams(533.0f, 1101.0f, 120.0f);
+            drawVBT(vbt_x, vbt_y, vbt_size, sharedData.I, sharedData.pressure);
 
             // OTP(油温油压）
             auto [otp_x, otp_y, otp_size] = calcInstrumentParams(232.0f, 1101.0f, 120.0f);
@@ -130,9 +130,9 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
             auto [vs_x, vs_y, vs_size] = calcInstrumentParams(1764.0f, 786.0f, 171.0f);
             drawVS(vs_x, vs_y, vs_size, sharedData.verticalSpeed);
 
-            // 时间表
-            auto [dco_x, dco_y, dco_size] = calcInstrumentParams(533.0f, 416.0f, 122.0f);
-            drawDCO(dco_x, dco_y, dco_size);
+            //CNM 时间表
+            auto [cnm_x, cnm_y, cnm_size] = calcInstrumentParams(533.0f, 416.0f, 122.0f);
+            drawCNM(cnm_x, cnm_y, cnm_size);
 
             if (keystate(key_mouse_l)) {
                 if (!isClickHandled) {       // 首次检测到按下

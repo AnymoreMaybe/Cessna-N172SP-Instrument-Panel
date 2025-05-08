@@ -2,7 +2,7 @@
 
 #include "VacuumBattery.h"
 
-void drawVGA(double circle_x, double circle_y, double circle_r, double angle, double angle2)
+void drawVBT(double circle_x, double circle_y, double circle_r, double angle, double angle2)
 {
 //    double circle_x, circle_y, circle_r;//圆心和半径
 //    circle_x = 600, circle_y = 400, circle_r = 200;
