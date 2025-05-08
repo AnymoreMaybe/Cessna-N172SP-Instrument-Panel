@@ -30,6 +30,10 @@ void xplaneDataThread() {
             getDREF(sock, "sim/cockpit/radios/nav2_hdef_dot", &sharedData.vor2hdef, &sizedf2);
             getDREF(sock, "sim/cockpit/radios/nav1_fromto", &sharedData.vor1dr, &sizedr1);
             getDREF(sock, "sim/cockpit/radios/nav2_fromto", &sharedData.vor2dr, &sizedr2);
+            getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", &sharedData.Oilc, &sizedf1);//油温
+            getDREF(sock, "sim/cockpit/radios/nav2_hdef_dot", &sharedData.Oilp, &sizedf2);//油压
+            getDREF(sock, "sim/cockpit/radios/nav1_fromto", &sharedData.I, &sizedr1);//电流
+            getDREF(sock, "sim/cockpit/radios/nav2_fromto", &sharedData.pressure, &sizedr2);//压力
 
             sharedData.pitch = -sharedData.pitch;
             sharedData.roll = (-sharedData.roll) * static_cast<float>(M_PI) / 180.0f;
