@@ -2,7 +2,7 @@
 
 #include "VacuumBattery.h"
 
-void drawVGA(double circle_x, double circle_y, double circle_r, double angle)
+void drawVGA(double circle_x, double circle_y, double circle_r, double angle, double angle2)
 {
 //    double circle_x, circle_y, circle_r;//圆心和半径
 //    circle_x = 600, circle_y = 400, circle_r = 200;
@@ -10,6 +10,10 @@ void drawVGA(double circle_x, double circle_y, double circle_r, double angle)
     ege_enable_aa(true);//抗锯齿
 //    setbkcolor(WHITE);//背景色白色
     settextjustify(LEFT_TEXT, TOP_TEXT);
+    
+    {
+
+    }
 
     g2(circle_x, circle_y, circle_r);//图形
     leftzhizhen(circle_x, circle_y, circle_r, 0);//左指针
