@@ -1,0 +1,151 @@
+﻿#include "Thread.h"
+#include "newWindow.h"
+#include "HomePage.h"
+
+// 全局互斥锁，用于保护共享数据
+std::mutex sharedDataMutex;
+
+
+// 绘制线程函数
+void drawingThread(int width, int height, PIMAGE homepage, float scale, int offset_x, int offset_y) {
+    
+    mouse_msg msg;
+    static bool isClickHandled = false; // 静态变量记录处理状态
+    
+    float myscale = 1.0f;
+    bool rightButtonDown = false;
+    float offsetX = 0.0f, offsetY = 0.0f;
+    const float MOVE_SPEED = 20.0f;
+    const float base_width = 2560.0f, base_height = 1600.0f;
+
+    ege_enable_aa(true);
+
+    for (; is_run(); delay_fps(60)) {
+        cleardevice();
+
+        // 加锁保护共享数据
+        {
+            std::lock_guard<std::mutex> lock(sharedData.mtx);
+
+            // 处理鼠标事件
+            while (mousemsg()) {
+                msg = getmouse();
+                if (msg.is_right()) {
+                    rightButtonDown = msg.is_down() ? true : (msg.is_up() ? false : rightButtonDown);
+                }
+                if (rightButtonDown && msg.is_wheel()) {
+                    myscale = std::clamp(myscale + msg.wheel * 0.001f, 0.6f, 10.0f);
+                }
+                
+            }
+
+            // 处理键盘移动
+            if (keystate(VK_LEFT))  offsetX -= MOVE_SPEED;
+            if (keystate(VK_RIGHT)) offsetX += MOVE_SPEED;
+            if (keystate(VK_UP))    offsetY -= MOVE_SPEED;
+            if (keystate(VK_DOWN))  offsetY += MOVE_SPEED;
+
+            // 计算总缩放因子和动态偏移
+            float total_scale = scale * myscale;
+            int render_width = static_cast<int>(base_width * total_scale);
+            int render_height = static_cast<int>(base_height * total_scale);
+            int current_offset_x = (width - render_width) / 2;
+            int current_offset_y = (height - render_height) / 2;
+
+            // 绘制主背景
+            PIMAGE temp_homepage = newimage(render_width, render_height);
+            settarget(temp_homepage);
+            drawHomePage(render_width, render_height); // 确保drawHomePage适配任意尺寸
+            settarget(nullptr);
+            putimage(current_offset_x - offsetX, current_offset_y - offsetY, temp_homepage);
+
+            // 计算各仪表的坐标和尺寸
+            //lambda 函数
+            auto calcInstrumentParams = [&](float base_x, float base_y, float base_size) -> std::tuple<int, int, int> {
+                // 计算最终坐标
+                const int final_x = current_offset_x + static_cast<int>(base_x * total_scale) - offsetX;
+                const int final_y = current_offset_y + static_cast<int>(base_y * total_scale) - offsetY;
+                // 计算最终尺寸
+                const int final_size = static_cast<int>(base_size * total_scale);
+                return { final_x, final_y, final_size };
+                };
+
+            // 右侧仪表
+            // 使用示例（VOR1 仪表）
+            auto [vor1_x, vor1_y, vor1_size] = calcInstrumentParams(2223.0f, 332.0f, 175.0f);
+            drawVOR1(vor1_x, vor1_y, vor1_size, sharedData.angle, sharedData.vor1hdef);
+
+            // VOR2 仪表
+            auto [vor2_x, vor2_y, vor2_size] = calcInstrumentParams(2223.0f, 788.0f, 175.0f);
+            drawVOR2(vor2_x, vor2_y, vor2_size, sharedData.angle, sharedData.vor2hdef);
+
+            // ADF 仪表
+            auto [adf_x, adf_y, adf_size] = calcInstrumentParams(2223.0f, 1248.0f, 175.0f);
+            drawADF(adf_x, adf_y, adf_size, 0);
+
+            // PHI 仪表
+            auto [phi_x, phi_y, phi_size] = calcInstrumentParams(1763.0f, 1248.0f, 171.0f);
+            drawPHI(phi_x, phi_y, phi_size, 0);
+
+            // 左侧仪表
+            // FQI
+            auto [fq_x, fq_y, fq_size] = calcInstrumentParams(232.0f, 786.0f, 111.0f);
+            drawFQI(fq_x, fq_y, fq_size, 0);
+
+            // FFI
+            auto [ff_x, ff_y, ff_size] = calcInstrumentParams(533.0f, 786.0f, 111.0f);
+            drawFFI(ff_x, ff_y, ff_size, 0);
+
+            // VGA
+            auto [vga_x, vga_y, vga_size] = calcInstrumentParams(533.0f, 1101.0f, 120.0f);
+            drawVGA(vga_x, vga_y, vga_size, 0);
+
+            // OTP
+            auto [otp_x, otp_y, otp_size] = calcInstrumentParams(232.0f, 1101.0f, 120.0f);
+            drawOTP(otp_x, otp_y, otp_size, 0);
+
+            // 主要六个表盘
+            // AT
+            auto [at_x, at_y, at_size] = calcInstrumentParams(1343.0f, 328.0f, 231.0f);
+            drawAT(at_x, at_y, at_size, sharedData.pitch, sharedData.roll);
+            
+            // HI
+            auto [hi_x, hi_y, hi_size] = calcInstrumentParams(1343.0f, 786.0f, 173.0f);
+            drawHI(hi_x, hi_y, hi_size, sharedData.heading);
+
+            // TC
+            auto [tc_x, tc_y, tc_size] = calcInstrumentParams(915.0f, 786.0f, 171.0f);
+            drawTC(tc_x, tc_y, tc_size, sharedData.turn_rate, sharedData.turn_rate2);
+
+            // AI
+            auto [ai_x, ai_y, ai_size] = calcInstrumentParams(915.0f, 332.0f, 171.0f);
+            drawAI(ai_x, ai_y, ai_size, sharedData.airspeed);
+
+            // AM
+            auto [am_x, am_y, am_size] = calcInstrumentParams(1764.0f, 332.0f, 163.0f);
+            drawAM(am_x, am_y, am_size, sharedData.heightAM);
+
+            // VS
+            auto [vs_x, vs_y, vs_size] = calcInstrumentParams(1764.0f, 786.0f, 171.0f);
+            drawVS(vs_x, vs_y, vs_size, sharedData.verticalSpeed);
+
+            // 时间表
+            auto [dco_x, dco_y, dco_size] = calcInstrumentParams(533.0f, 416.0f, 122.0f);
+            drawDCO(dco_x, dco_y, dco_size);
+
+            if (keystate(key_mouse_l)) {
+                if (!isClickHandled) {       // 首次检测到按下
+                    int x, y;
+                    mousepos(&x, &y);     // 假设已实现此函数
+                    newWindow(x, y, current_offset_x, current_offset_y, offsetX, offsetY, total_scale);
+                    isClickHandled = true;   // 标记已处理
+                }
+            }
+            else {
+                isClickHandled = false;      // 松开时重置状态
+            }
+
+            delimage(temp_homepage);
+        }
+    }
+}
