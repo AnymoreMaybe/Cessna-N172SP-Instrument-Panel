@@ -71,61 +71,62 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
                 };
 
             // 右侧仪表
-            // 使用示例（VOR1 仪表）
+            // 使用示例
+            //VOR1（航向偏离指示器）
             auto [vor1_x, vor1_y, vor1_size] = calcInstrumentParams(2223.0f, 332.0f, 175.0f);
             drawVOR1(vor1_x, vor1_y, vor1_size, sharedData.angle, sharedData.vor1hdef);
 
-            // VOR2 仪表
+            // VOR2 仪表（下滑道指示仪）
             auto [vor2_x, vor2_y, vor2_size] = calcInstrumentParams(2223.0f, 788.0f, 175.0f);
             drawVOR2(vor2_x, vor2_y, vor2_size, sharedData.angle, sharedData.vor2hdef);
 
-            // ADF 仪表
+            // ADF 仪表（空中定向方位指示计）
             auto [adf_x, adf_y, adf_size] = calcInstrumentParams(2223.0f, 1248.0f, 175.0f);
             drawADF(adf_x, adf_y, adf_size, 0);
 
-            // PHI 仪表
+            // PHI 仪表(引擎转速表)
             auto [phi_x, phi_y, phi_size] = calcInstrumentParams(1763.0f, 1248.0f, 171.0f);
             drawPHI(phi_x, phi_y, phi_size, 0);
 
             // 左侧仪表
-            // FQI
-            auto [fq_x, fq_y, fq_size] = calcInstrumentParams(232.0f, 786.0f, 111.0f);
-            drawFQI(fq_x, fq_y, fq_size, 0);
+            // FUI(油量表)
+            auto [fu_x, fu_y, fq_size] = calcInstrumentParams(232.0f, 786.0f, 111.0f);
+            drawFUI(fu_x, fu_y, fq_size, 0);
 
-            // FFI
+            // TFF(排气温度燃油)
             auto [ff_x, ff_y, ff_size] = calcInstrumentParams(533.0f, 786.0f, 111.0f);
-            drawFFI(ff_x, ff_y, ff_size, 0);
+            drawTFF(ff_x, ff_y, ff_size, 0);
 
-            // VGA
+            // VGA(电流压力）
             auto [vga_x, vga_y, vga_size] = calcInstrumentParams(533.0f, 1101.0f, 120.0f);
-            drawVGA(vga_x, vga_y, vga_size, 0, 0);
+            drawVGA(vga_x, vga_y, vga_size, sharedData.I, sharedData.pressure);
 
-            // OTP
+            // OTP(油温油压）
             auto [otp_x, otp_y, otp_size] = calcInstrumentParams(232.0f, 1101.0f, 120.0f);
             drawOTP(otp_x, otp_y, otp_size, sharedData.Oilc, sharedData.Oilp);
 
             // 主要六个表盘
-            // AT
+            // AT（姿态仪）
             auto [at_x, at_y, at_size] = calcInstrumentParams(1343.0f, 328.0f, 231.0f);
             drawAT(at_x, at_y, at_size, sharedData.pitch, sharedData.roll);
             
-            // HI
+            // HI（航向仪）
             auto [hi_x, hi_y, hi_size] = calcInstrumentParams(1343.0f, 786.0f, 173.0f);
             drawHI(hi_x, hi_y, hi_size, sharedData.heading);
 
-            // TC
+            // TC（转弯协调仪）
             auto [tc_x, tc_y, tc_size] = calcInstrumentParams(915.0f, 786.0f, 171.0f);
             drawTC(tc_x, tc_y, tc_size, sharedData.turn_rate, sharedData.turn_rate2);
 
-            // AI
+            // AI（空速表）
             auto [ai_x, ai_y, ai_size] = calcInstrumentParams(915.0f, 332.0f, 171.0f);
             drawAI(ai_x, ai_y, ai_size, sharedData.airspeed);
 
-            // AM
+            // AM(高度表）
             auto [am_x, am_y, am_size] = calcInstrumentParams(1764.0f, 332.0f, 163.0f);
             drawAM(am_x, am_y, am_size, sharedData.heightAM);
 
-            // VS
+            // VS(垂直速度表）
             auto [vs_x, vs_y, vs_size] = calcInstrumentParams(1764.0f, 786.0f, 171.0f);
             drawVS(vs_x, vs_y, vs_size, sharedData.verticalSpeed);
 

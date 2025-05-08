@@ -10,7 +10,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-void drawFQI(double centerX, double centerY, double dialRadius, double angle);
+void drawFUI(double centerX, double centerY, double dialRadius, double angle);
 double updateinputFQI(double current_heading);
 void screwFQI(double centerX, double centerY, double dialRadius);
 void innerCircleFQI1(double centerX, double centerY, double dialRadius);
