@@ -259,7 +259,7 @@ void buttonhi(double width, double height, double radius)
     ege_fillcircle(width / 2 - 0.91 * radius, height / 2 + 1 * radius, radius * 0.1641025);//32
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setcolor(EGERGB(180, 180, 180));
-    setfont(radius*0.087179487, radius*0.035897435, "Arial", 0, 0, radius*3.07692307, 0, 0, 0, 0);//17 7 600
+    setfont(radius*0.087179487, radius*0.035897435, "Arial", 0, 0, 600, 0, 0, 0, 0);//17 7 600
     setbkmode(TRANSPARENT);
     outtextxy(width / 2 - 0.91 * radius, height / 2 + 1 * radius + radius * 0.0358974, "PUSH");
 
@@ -310,7 +310,7 @@ void buttonhi(double width, double height, double radius)
     ege_fillcircle(width / 2 + 0.91 * radius, height / 2 + 1 * radius, radius * 0.1641025);
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setcolor(EGERGB(200, 75, 42));
-    setfont(radius*0.0923076923, radius * 0.035897435, "Arial", 0, 0, radius * 3.07692307, 0, 0, 0, 0);// 18 7 600
+    setfont(radius*0.0923076923, radius * 0.035897435, "Arial", 0, 0, 600, 0, 0, 0, 0);// 18 7 600
     setbkmode(TRANSPARENT);
     outtextxy(width / 2 + 0.91 * radius + radius * 0.0102564, height / 2 + 1 * radius + radius * 0.035897, "HDG");//2  7
 

@@ -114,10 +114,10 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(190, 190, 190));
-    setfont(15, 6, "Arial", 0, 0, 50000, true, 0, 0);
+    setfont(radius*0.078125, radius*0.03125, "Arial", 0, 0, 5000, true, 0, 0);// 15 6 
     ege_outtextxy(width / 2, height / 2 + radius * 0.9635416, "LAMINAR/NAV");//185
 
-    for (double j = 0; j < 10; j = j + 0.5) {
+    for (double j = 0; j < radius*0.0520833; j = j + 0.5) {
         setfillcolor(EGERGB(35, 35, 35));
         ege_fillcircle(width / 2 - radius * 0.83333 + j, height / 2 + radius * 1.04166 - j, radius * 0.165);//160  200  27
     }
@@ -125,10 +125,10 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
     setfillcolor(EGERGB(55, 55, 55));
     ege_fillcircle(width / 2 - radius * 0.83333, height / 2 + radius * 1.04166, radius * 0.16);//160  200  25
     setcolor(EGERGB(190, 190, 190));
-    setlinewidth(1);
+    setlinewidth(radius*0.0052083333);//1
     ege_circle(width / 2 - radius * 0.83333, height / 2 + radius * 1.04166, radius * 0.135);  //  160  200 21
-    setfont(22, 8, "Arial", 0, 0, 50000, 0, 0, 0);
-    ege_outtextxy(width / 2 - radius * 0.83333, height / 2 + radius, "HDG");//  160  192
+    setfont(radius*0.1145833, radius * 0.046875, "Arial", 0, 0, 50000, 0, 0, 0);//22 9
+    ege_outtextxy(width / 2 - radius * 0.83333, height / 2 + radius, "OBS");//  160  192
 
 
     int i = 0;
@@ -145,9 +145,9 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
         LOGFONT f;
 
         getfont(&f);
-        setfont(20, 0, "Arial");
+        setfont(radius*0.1041666, 0, "Arial");//20
         f.lfHeight = radius * 0.188; // 设置字体高度//45
-        f.lfWeight = 8000;// 设置字体粗细//8000
+        f.lfWeight = radius*41.66666;// 设置字体粗细//8000
         f.lfQuality = PROOF_QUALITY;
         f.lfPitchAndFamily = FF_DECORATIVE;
         f.lfEscapement = -(actual_angle + 90.0) * 10;
@@ -331,7 +331,7 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(160, 160, 160));
-    setfont(22, 8, "Arial", 0, 0, 8000, 0, 0, 0);
+    setfont(radius * 0.1145833, radius * 0.0416666, "Arial", 0, 0, 8000, 0, 0, 0);//22 8
     ege_outtextxy(width / 2 - radius * 0.260416, height / 2 + radius * 0.44, "NAV");//50  82
 
     //圆
@@ -363,7 +363,7 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
     //线 
     setlinewidth(radius * 0.03125);//6
     ege_line(width / 2 - radius * 0.53125, height / 2, width / 2 + radius * 0.53125, height / 2);//102 102
-    setlinewidth(1);
+    setlinewidth(radius * 0.0052083333);//1
     setcolor(EGERGB(67, 65, 60));
     ege_line(width / 2 - radius * 0.53125, height / 2 + radius * 0.015625, width / 2 + radius * 0.53125, height / 2 + radius * 0.015625);//102 3 102 3
     ege_line(width / 2 - radius * 0.53125, height / 2 - radius * 0.015625, width / 2 + radius * 0.53125, height / 2 - radius * 0.015625);
@@ -409,7 +409,7 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(160, 160, 160));
-    setfont(22, 10, "Arial", 0, 0, 8000, 0, 0, 0);
+    setfont(radius*0.1145833, radius*0.0520833, "Arial", 0, 0, radius*41.666, 0, 0, 0);//22  10
     ege_outtextxy(width / 2 + radius * 0.15625, height / 2 - radius * 0.177083, "GS");//30 34
 
     //右线
@@ -454,6 +454,12 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
                              width / 2,height / 2 - radius * 0.703125 };//135
 
     ege_fillpoly(3, points11);
+    if (dot > 2.5) {
+        dot = 2.5;
+    }
+    if (dot < -2.5) {
+        dot = -2.5;
+    }
     drawLine1(width, height, radius, dot);
 
     //
@@ -474,7 +480,7 @@ void drawVOR1N(double width, double height, double radius)
     setfillcolor(EGERGB(2, 2, 1));
     ege_fillpoly(6, points3);
     setcolor(EGERGB(250, 250, 250));
-    setlinewidth(1);
+    setlinewidth(radius * 0.0052083333);
     ege_line(width / 2 - radius * 0.0078125, height / 2 - radius * 0.114583 + radius * 0.49, width / 2 + radius * 0.0078125, height / 2 - radius * 0.114583 + radius * 0.49);//1.5  22 92 1.5 22 92
 
 
@@ -520,7 +526,7 @@ void drawVOR1T(double width, double height, double radius)
     setfillcolor(EGERGB(2, 2, 1));
     ege_fillpoly(6, points3);
     setcolor(EGERGB(250, 250, 250));
-    setlinewidth(1);
+    setlinewidth(radius * 0.0052083333);
     //ege_line(width / 2 - radius * 0.0078125, height / 2 - radius * 0.114583 + radius * 0.49, width / 2 + radius * 0.0078125, height / 2 - radius * 0.114583 + radius * 0.49);//1.5  22 92 1.5 22 92
 
     ege_point points4[] = { width / 2 ,height / 2 - radius * 0.135416 + radius * 0.54,
@@ -534,7 +540,7 @@ void drawVOR1T(double width, double height, double radius)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(230, 230, 230));
-    setfont(15, 5, "Arial", 0, 0, 8000, 0, 0, 0);
+    setfont(radius*0.078125, radius*0.02604166, "Arial", 0, 0, 8000, 0, 0, 0);//15 5
     ege_outtextxy(width / 2, height / 2 - radius * 0.08333 + radius * 0.58, "TO");//30 34
 
 }
@@ -550,7 +556,7 @@ void drawVOR1F(double width, double height, double radius)
     setfillcolor(EGERGB(2, 2, 1));
     ege_fillpoly(6, points3);
     setcolor(EGERGB(250, 250, 250));
-    setlinewidth(1);
+    setlinewidth(radius * 0.0052083333);
     //ege_line(width / 2 - radius * 0.0078125, height / 2 - radius * 0.114583 + radius * 0.49, width / 2 + radius * 0.0078125, height / 2 - radius * 0.114583 + radius * 0.49);//1.5  22 92 1.5 22 92
 
     ege_point points4[] = { width / 2 ,height / 2 + radius * 0.135416 + radius * 0.475,
@@ -564,8 +570,8 @@ void drawVOR1F(double width, double height, double radius)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(230, 230, 230));
-    setfont(15, 6, "Arial", 0, 0, 1000, 0, 0, 0);
-    ege_outtextxy(width / 2, height / 2 - radius * 0.08333 + radius * 0.56, "FROM");//30 34
+    setfont(radius * 0.078125, radius*0.03125, "Arial", 0, 0, radius*5.208333, 0, 0, 0);//15 6 1000
+    ege_outtextxy(width / 2, height / 2 - radius * 0.08333 + radius * 0.56, "F R O M");//30 34
 
 }
 void drawLine1(double width, double height, double radius, double dot)
@@ -575,7 +581,7 @@ void drawLine1(double width, double height, double radius, double dot)
     setlinewidth(radius * 0.03125);
     ege_line(width / 2 + radius * 1.329166 * sin(t * PI / 180), height / 2 - radius * 0.989583 + radius * 1.329166 * cos(t * PI / 180), width / 2 + radius * 0.46875 * sin(t * PI / 180), height / 2 - radius * 0.989583 + radius * 0.46875 * cos(t * PI / 180));//254   190 90
 
-    setlinewidth(1);
+    setlinewidth(radius * 0.0052083333);
     setcolor(EGERGB(67, 65, 60));
     ege_line(width / 2 + radius * 1.329166 * sin(t * PI / 180 + 0.8 * PI / 180), height / 2 - radius * 0.989583 + radius * 1.329166 * cos(t * PI / 180 + 0.8 * PI / 180), width / 2 + radius * 0.46875 * sin(t * PI / 180 + 2 * PI / 180), height / 2 - radius * 0.989583 + radius * 0.46875 * cos(t * PI / 180 + 2 * PI / 180));//3 64 3 105
     ege_line(width / 2 + radius * 1.329166 * sin(t * PI / 180 - 0.8 * PI / 180), height / 2 - radius * 0.989583 + radius * 1.329166 * cos(t * PI / 180 - 0.8 * PI / 180), width / 2 + radius * 0.46875 * sin(t * PI / 180 - 2 * PI / 180), height / 2 - radius * 0.989583 + radius * 0.46875 * cos(t * PI / 180 - 2 * PI / 180));//3 64 3 105

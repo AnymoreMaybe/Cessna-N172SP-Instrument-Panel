@@ -159,7 +159,7 @@ void drawADF(double x0, double y0, double r, double angle)
         getfont(&f);
         setfont(20, 0, "Arial");
         f.lfHeight = radius * 0.188; // 设置字体高度//45
-        f.lfWeight = 8000;// 设置字体粗细//8000
+        f.lfWeight = radius * 41.66666;// 设置字体粗细//8000
         f.lfQuality = PROOF_QUALITY;
         f.lfPitchAndFamily = FF_DECORATIVE;
         f.lfEscapement = -(actual_angle + 90.0) * 10;
@@ -356,10 +356,10 @@ void drawADF(double x0, double y0, double r, double angle)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(190, 190, 190));
-    setfont(15, 6, "Arial", 0, 0,  50000,true,0,0 );
+    setfont(radius * 0.078125, radius * 0.03125, "Arial", 0, 0, 5000, true, 0, 0);// 15 6 
     ege_outtextxy(width / 2, height / 2 + radius*0.9635416, "LAMINAR/NAV");//185
 
-    for ( double j = 0; j < 10; j = j + 0.5) {
+    for ( double j = 0; j < radius * 0.0520833; j = j + 0.5) {
         setfillcolor(EGERGB(35, 35, 35));
         ege_fillcircle(width / 2 - radius*0.83333+j, height / 2 + radius*1.04166-j, radius*0.165);//160  200  27
     }
@@ -367,9 +367,9 @@ void drawADF(double x0, double y0, double r, double angle)
     setfillcolor(EGERGB(55, 55, 55));
     ege_fillcircle(width / 2 - radius * 0.83333, height / 2 + radius * 1.04166, radius*0.16);//160  200  25
     setcolor(EGERGB(190, 190, 190));
-    setlinewidth(1);
+    setlinewidth(radius * 0.0052083333);//1
     ege_circle(width / 2 - radius * 0.83333, height / 2 + radius * 1.04166, radius*0.135);  //  160  200 21
-    setfont(22, 8, "Arial", 0, 0, 50000, 0, 0, 0);
+    setfont(radius * 0.1145833, radius * 0.0416666, "Arial", 0, 0, 50000, 0, 0, 0);//22 8
     ege_outtextxy(width / 2 - radius * 0.83333, height / 2 + radius, "HDG");//  160  192
 
 }

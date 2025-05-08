@@ -2,7 +2,7 @@
 
 #include "TempPress.h"
 
-void drawOTP(double circle_x, double circle_y, double circle_r, double angle)
+void drawOTP(double circle_x, double circle_y, double circle_r, double angle,double angle2)
 {
     //double circle_x, circle_y, circle_r;//圆心和半径
     //circle_x = 600, circle_y = 400, circle_r = 100;
@@ -10,9 +10,15 @@ void drawOTP(double circle_x, double circle_y, double circle_r, double angle)
     ege_enable_aa(true);//抗锯齿
     //    setbkcolor(WHITE);//背景色白色
 
+
+    {
+        angle = (angle - 173) * -7 * M_PI / 2025;
+        angle2 = (angle2 - 68) * 31 * M_PI / 5400;
+    }//转换公式
+
     g3(circle_x, circle_y, circle_r);//图形
-    leftzhizhen1(circle_x, circle_y, circle_r, 0);//左指针
-    rightzhizhen1(circle_x, circle_y, circle_r, 0);//右指针
+    leftzhizhen1(circle_x, circle_y, circle_r, angle);//左指针
+    rightzhizhen1(circle_x, circle_y, circle_r, angle2);//右指针
     cover2(circle_x, circle_y, circle_r);//覆盖
 
     key_msg msg;
@@ -226,7 +232,7 @@ void drawScale4(double circle_x, double circle_y, double circle_r) {
     }
 }
 
-//左边指针
+//左边指针油温
 void leftzhizhen1(double circle_x, double circle_y, double circle_r, double angle) {
     setfillcolor(EGERGB(230, 230, 230));
     ege_point p[] = {
@@ -245,7 +251,7 @@ void leftzhizhen1(double circle_x, double circle_y, double circle_r, double angl
     }
     ege_fillpoly(5, px);
 }
-//右边指针
+//右边指针油压
 void rightzhizhen1(double circle_x, double circle_y, double circle_r, double angle) {
     setfillcolor(EGERGB(230, 230, 230));
     ege_point p[] = {

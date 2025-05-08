@@ -11,7 +11,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-void drawOTP(double circle_x, double circle_y, double circle_r, double angle);
+void drawOTP(double circle_x, double circle_y, double circle_r, double angle, double angle2);
 void g3(double circle_x, double circle_y, double circle_r);
 void drawScale3(double circle_x, double circle_y, double circle_r);
 void drawScale4(double circle_x, double circle_y, double circle_r);
