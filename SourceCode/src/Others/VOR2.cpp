@@ -119,7 +119,7 @@ void drawVOR2(double x0, double y0, double r, double angle,int VOR2DR)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(190, 190, 190));
-    setfont(15, 6, "Arial", 0, 0, 50000, true, 0, 0);
+    setfont(radius * 0.078125, radius * 0.03125, "Arial", 0, 0, 5000, true, 0, 0);// 15 6 
     ege_outtextxy(width / 2, height / 2 + radius * 0.9635416, "LAMINAR/NAV");//185
 
 

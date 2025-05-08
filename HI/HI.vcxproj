@@ -138,10 +138,6 @@
     <ClCompile Include="HI.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\SourceCode\include\Instruments\HeadingIndicator.h" />
-    <ClInclude Include="..\SourceCode\include\xplaneConnect\xplaneConnect.h" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\N172SP.vcxproj">
       <Project>{7b8a0591-1dd9-4703-9d6a-653e0c5e5955}</Project>
     </ProjectReference>

@@ -356,7 +356,7 @@ void drawADF(double x0, double y0, double r, double angle)
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setbkmode(TRANSPARENT);
     setcolor(EGERGB(190, 190, 190));
-    setfont(15, 6, "Arial", 0, 0,  50000,true,0,0 );
+    setfont(radius * 0.078125, radius * 0.03125, "Arial", 0, 0, 5000, true, 0, 0);// 15 6 
     ege_outtextxy(width / 2, height / 2 + radius*0.9635416, "LAMINAR/NAV");//185
 
     for ( double j = 0; j < 10; j = j + 0.5) {
