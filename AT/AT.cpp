@@ -15,6 +15,7 @@ extern "C" {
 #endif
 
 #include "AttitudeIndicator.h"
+#include "Thread.h"
 #include <algorithm>
 #include <thread>
 #include <windows.h>
