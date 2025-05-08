@@ -96,11 +96,11 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
             auto [ff_x, ff_y, ff_size] = calcInstrumentParams(533.0f, 786.0f, 111.0f);
             drawFFI(ff_x, ff_y, ff_size, 0);
 
-            // VGA
+            // VGA(电流压力）
             auto [vga_x, vga_y, vga_size] = calcInstrumentParams(533.0f, 1101.0f, 120.0f);
             drawVGA(vga_x, vga_y, vga_size, sharedData.I, sharedData.pressure);
 
-            // OTP
+            // OTP(油温油压）
             auto [otp_x, otp_y, otp_size] = calcInstrumentParams(232.0f, 1101.0f, 120.0f);
             drawOTP(otp_x, otp_y, otp_size, sharedData.Oilc, sharedData.Oilp);
 

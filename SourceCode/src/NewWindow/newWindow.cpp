@@ -293,4 +293,6 @@ void newWindow(double x, double y, int current_offset_x, int current_offset_y, f
         //Sleep(50);
     }
 
+    //
+
 }
