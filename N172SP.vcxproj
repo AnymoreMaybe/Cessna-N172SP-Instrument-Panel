@@ -90,7 +90,6 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)\SourceCode\include\NewWindow;$(SolutionDir)\SourceCode\include\Instruments;$(SolutionDir)\SourceCode\include\HomePage;$(SolutionDir)\SourceCode\include\xplaneConnect;$(SolutionDir)\SourceCode\include\Thread;$(SolutionDir)\SourceCode\include\Others;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -107,7 +106,6 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)\SourceCode\include\NewWindow;$(SolutionDir)\SourceCode\include\Instruments;$(SolutionDir)\SourceCode\include\HomePage;$(SolutionDir)\SourceCode\include\xplaneConnect;$(SolutionDir)\SourceCode\include\Thread;$(SolutionDir)\SourceCode\include\Others;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -124,7 +122,6 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)\SourceCode\include\NewWindow;$(SolutionDir)\SourceCode\include\Instruments;$(SolutionDir)\SourceCode\include\HomePage;$(SolutionDir)\SourceCode\include\xplaneConnect;$(SolutionDir)\SourceCode\include\Thread;$(SolutionDir)\SourceCode\include\Others;.\SourceCode\include\Thread;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -141,7 +138,6 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)\SourceCode\include\NewWindow;$(SolutionDir)\SourceCode\include\Instruments;$(SolutionDir)\SourceCode\include\HomePage;$(SolutionDir)\SourceCode\include\xplaneConnect;$(SolutionDir)\SourceCode\include\Thread;$(SolutionDir)\SourceCode\include\Others;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -200,6 +196,7 @@
     <ClInclude Include="SourceCode\include\xplaneConnect\xplaneConnect.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include=".gitattributes" />
     <None Include=".gitignore" />
     <None Include="N172SP.slnLaunch" />
     <None Include="README.md" />
