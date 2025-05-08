@@ -20,7 +20,7 @@ using namespace std;
 struct DashboardData {
     std::mutex mtx;          // 互斥锁，用于保护数据访问
     mouse_msg msg;
-    float pitch, roll, heightAM, airspeed, verticalSpeed, turn_rate, turn_rate2, heading, vor1hdef, vor2hdef, vor1dr, vor2dr,angle;
+    float pitch, roll, heightAM, airspeed, verticalSpeed, turn_rate, turn_rate2, heading, vor1hdef, vor2hdef, vor1dr, vor2dr;
     // 其他仪表盘数据可在此继续添加
     float Oilc, Oilp;//油温油压
     float I, pressure;//电流，压力

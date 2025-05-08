@@ -74,11 +74,11 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
             // 使用示例
             //VOR1（航向偏离指示器）
             auto [vor1_x, vor1_y, vor1_size] = calcInstrumentParams(2223.0f, 332.0f, 175.0f);
-            drawVOR1(vor1_x, vor1_y, vor1_size, sharedData.angle, sharedData.vor1hdef);
+            drawVOR1(vor1_x, vor1_y, vor1_size, sharedData.vor1hdef, sharedData.vor1dr);
 
             // VOR2 仪表（下滑道指示仪）
             auto [vor2_x, vor2_y, vor2_size] = calcInstrumentParams(2223.0f, 788.0f, 175.0f);
-            drawVOR2(vor2_x, vor2_y, vor2_size, sharedData.angle, sharedData.vor2hdef);
+            drawVOR2(vor2_x, vor2_y, vor2_size, sharedData.vor2hdef, sharedData.vor2dr);
 
             // ADF 仪表（空中定向方位指示计）
             auto [adf_x, adf_y, adf_size] = calcInstrumentParams(2223.0f, 1248.0f, 175.0f);
