@@ -6,7 +6,7 @@ const double DIAL_RADIUS_BASE = 180.0;
 const double CENTER_X_BASE = 400.0;
 const double CENTER_Y_BASE = 300.0;
 
-void drawFQI(double centerX, double centerY, double dialRadius, double angle) {
+void drawFUI(double centerX, double centerY, double dialRadius, double angle) {
     /*dialRadius = 100;
     centerX = 340;
     centerY = 330;*/

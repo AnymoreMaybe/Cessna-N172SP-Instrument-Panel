@@ -8,7 +8,7 @@ const double DIAL_RADIUS_BASE = 180.0;
 const double CENTER_X_BASE = 400.0;
 const double CENTER_Y_BASE = 300.0;
 
-void drawFFI(double centerX, double centerY, double dialRadius, double angle) {
+void drawTFF(double centerX, double centerY, double dialRadius, double angle) {
 
     //initgraph(800, 600);
     //setrendermode(RENDER_MANUAL);
