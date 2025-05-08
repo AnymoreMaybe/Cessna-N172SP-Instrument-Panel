@@ -165,7 +165,7 @@ void pointOrange(double width, double height, double radius)
 {
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setcolor(WHITE);
-    setfont(16, 0, "Arial");
+    setfont(radius*0.08205128, 0, "Arial");//16
     setbkmode(TRANSPARENT);
     //底部直线
     outtextxy(width / 2, height / 2 + radius * 0.30833, "VACUUM");//  0  74
@@ -232,7 +232,7 @@ void specialPointOrange(double width, double height, double radius, double angle
 void buttonhi(double width, double height, double radius)
 {
 
-    for (double i = 0; i < 10; i += 0.5) {
+    for (double i = 0; i < radius*0.05128205; i += 0.5) {
         setfillcolor(EGERGB(30, 30, 30));
         ege_fillcircle(width / 2 - 0.91 * radius + i, height / 2 + 1 * radius - i, radius * 0.1743589);//174.72     34
     }
@@ -282,7 +282,7 @@ void buttonhi(double width, double height, double radius)
 
 
 
-    for (double i = 0; i < 10; i += 0.5) {
+    for (double i = 0; i < radius * 0.05128205; i += 0.5) {
         setfillcolor(EGERGB(30, 30, 30));
         ege_fillcircle(width / 2 + 0.91 * radius - i, height / 2 + 1 * radius - i, radius * 0.1743589);//34
     }
