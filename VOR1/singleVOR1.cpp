@@ -90,7 +90,7 @@ int main()
         drawVOR1(newWidth / 2.0f - offsetX,
             newHeight / 2.0f - offsetY,
             newHeight * 0.4f * scale,
-            vor1hdef, vor1dr);
+            vor1hdef, (int)vor1dr);
 
     }
     getch();
