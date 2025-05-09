@@ -13,7 +13,7 @@ void drawVBT(double circle_x, double circle_y, double circle_r, double angle, do
     
     {
 
-        angle = angle * 31 * M_PI / 240;//电流
+        angle = angle * M_PI / 240;//电流
         angle2 = -(angle2 - 5) * 5 * M_PI / 36;//压力
         
     }//电流，压力转换公式
