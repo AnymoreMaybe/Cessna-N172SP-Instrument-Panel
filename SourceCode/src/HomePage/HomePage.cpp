@@ -14,7 +14,7 @@ void drawHomePage(float width, float height)
     setfillcolor(EGEARGB(255, 105, 103, 101));
     ege_fillroundrect(x0, y0, 2520 * ascale_x, 1562 * ascale_y, 689 * ascale_x, 0, 0, 0);
     setlinewidth(3 * ascale_x);
-    setlinecolor(EGEARGB(255, 29, 26, 25));
+    setlinecolor(BLACK);
     ege_roundrect(694 * ascale_x, 0 * ascale_y, 1287 * ascale_x, 1024 * ascale_y, 0, 0, 10 * ascale_x, 10 * ascale_x);
     ege_line(1336 * ascale_x, 1024 * ascale_y, 1336 * ascale_x, height);
     // 标签
