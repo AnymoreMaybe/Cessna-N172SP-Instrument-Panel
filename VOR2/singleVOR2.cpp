@@ -41,7 +41,7 @@ int main()
     const char* IP = MYIP;      //IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
     float vor2hdef = 0, vor2dr = 0;
-    int sizedf2 = 1, sizedr2;
+    int sizedf2 = 1, sizedr2 = 1;
 
 
     float scale = 1.0f; // 缩放比例变量
@@ -90,7 +90,7 @@ int main()
         drawVOR2(newWidth / 2.0f - offsetX,
             newHeight / 2.0f - offsetY,
             newHeight * 0.4f * scale,
-            vor2hdef, vor2dr);
+            vor2hdef, (int)vor2dr);
 
     }
     getch();

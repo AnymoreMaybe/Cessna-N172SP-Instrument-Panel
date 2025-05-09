@@ -13,7 +13,7 @@ void xplaneDataThread() {
     const char* IP = MYIP;      //IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
 
-    while (true) {      
+    for (; is_run();) {
         {
             //使用 sharedData.mtx
             std::lock_guard<std::mutex> lock(sharedData.mtx);
