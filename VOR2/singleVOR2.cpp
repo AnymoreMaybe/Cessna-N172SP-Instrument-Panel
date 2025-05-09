@@ -41,7 +41,7 @@ int main()
     const char* IP = MYIP;      //IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
     float vor2hdef = 0, vor2dr = 0;
-    int sizedf2 = 1, sizedr2;
+    int sizedf2 = 1, sizedr2 = 1;
 
 
     float scale = 1.0f; // 缩放比例变量
