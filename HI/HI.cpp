@@ -21,7 +21,7 @@ extern "C" {
 #include <windows.h>
 
 void drefThreadFunction(XPCSocket sock, float* heading, int* sizehg) {
-    getDREF(sock, "sim/flightmodel/position/true_psi", heading, sizehg);
+    getDREF(sock, "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", heading, sizehg);
 }
 
 int main()

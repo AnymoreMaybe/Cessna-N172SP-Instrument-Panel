@@ -25,7 +25,7 @@ void xplaneDataThread() {
             getDREF(sock, "sim/flightmodel/velocity/vh_ind", &sharedData.verticalSpeed, &sizevs);
             getDREF(sock, "sim/cockpit2/gauges/indicators/turn_rate_heading_deg_pilot", &sharedData.turn_rate, &sizetr);
             getDREF(sock, "sim/cockpit2/gauges/indicators/slip_deg", &sharedData.turn_rate2, &sizetr2);
-            getDREF(sock, "sim/flightmodel/position/true_psi", &sharedData.heading, &sizehg);
+            getDREF(sock, "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", &sharedData.heading, &sizehg);
             getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", &sharedData.vor1hdef, &sizedf1);
             getDREF(sock, "sim/cockpit/radios/nav2_hdef_dot", &sharedData.vor2hdef, &sizedf2);
             getDREF(sock, "sim/cockpit/radios/nav1_fromto", &sharedData.vor1dr, &sizedr1);
