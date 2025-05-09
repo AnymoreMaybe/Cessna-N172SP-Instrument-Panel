@@ -5,54 +5,6 @@
       {
         "Path": "N172SP.vcxproj",
         "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "AT\\AT.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "TC\\TC.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "AI\\AI.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "HI\\HI.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "AM\\AM.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "VS\\VS.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "VOR1\\VOR1.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "VOR2\\VOR2.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "ADF\\ADF.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "CNM\\CNM.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "OTP\\OTP.vcxproj",
-        "Action": "StartWithoutDebugging"
-      },
-      {
-        "Path": "VBT\\VBT.vcxproj",
-        "Action": "StartWithoutDebugging"
       }
     ]
   }
