@@ -119,14 +119,14 @@ void g2(double circle_x, double circle_y, double circle_r) {
 
     {
         setfillcolor(EGEACOLOR(0XFF, 0x33322F));
-        setlinewidth(circle_r / 100 * 3);//线条粗细
+        setlinewidth( 3);//线条粗细
         setcolor(EGEACOLOR(0XFF, 0x33322F));//线条颜色
         ege_line(circle_x - (circle_r - circle_r / 10) * 0.53, circle_y - (circle_r - circle_r / 10) * 0.85, circle_x - (circle_r - circle_r / 10) * 0.53, circle_y + (circle_r - circle_r / 10) * 0.85);//左边线
         ege_line(circle_x + (circle_r - circle_r / 10) * 0.53, circle_y - (circle_r - circle_r / 10) * 0.85, circle_x + (circle_r - circle_r / 10) * 0.53, circle_y + (circle_r - circle_r / 10) * 0.85);//右边线
         ege_circle(circle_x,circle_y,circle_r - circle_r / 10);//闭合
         floodfill(circle_x, circle_y , EGEACOLOR(0XFF, 0x33322F));//填充矩形区域
         setcolor(BLACK);//线条颜色
-        setlinewidth(circle_r / 100);//线条粗细
+        setlinewidth(2);//线条粗细
         ege_circle(circle_x, circle_y, circle_r - circle_r / 10);//描边
         //2E2A26
         drawScale1(circle_x, circle_y, circle_r);//左边刻度
@@ -243,7 +243,7 @@ void rightzhizhen(double circle_x, double circle_y,double circle_r,double angle)
 void cover(double circle_x,double circle_y,double circle_r) {
 
     setfillcolor(EGEACOLOR(0XFF, 0x211D19));
-    setlinewidth(circle_r / 100 * 3);//线条粗细
+    setlinewidth(3);//线条粗细
     setcolor(EGEACOLOR(0XFF, 0x211D19));//线条颜色
     ege_line(circle_x - (circle_r - circle_r / 10) * 0.53, circle_y - (circle_r - circle_r / 10) * 0.85, circle_x - (circle_r - circle_r / 10) * 0.53, circle_y + (circle_r - circle_r / 10) * 0.85);//左边线
     ege_line(circle_x + (circle_r - circle_r / 10) * 0.53, circle_y - (circle_r - circle_r / 10) * 0.85, circle_x + (circle_r - circle_r / 10) * 0.53, circle_y + (circle_r - circle_r / 10) * 0.85);//右边线
@@ -252,12 +252,12 @@ void cover(double circle_x,double circle_y,double circle_r) {
     floodfill(circle_x + circle_r * 0.73, circle_y, EGEACOLOR(0XFF, 0x211D19));//填充矩形区域
 
     {
-        setlinewidth(circle_r / 100*3);//线条粗细
+        setlinewidth(3);//线条粗细
         setcolor(EGEACOLOR(0XFF, 0x33322F));//线条颜色
         ege_line(circle_x - (circle_r - circle_r / 10) * 0.53, circle_y - (circle_r - circle_r / 10) * 0.85, circle_x - (circle_r - circle_r / 10) * 0.53, circle_y + (circle_r - circle_r / 10) * 0.85);//左边线
         ege_line(circle_x + (circle_r - circle_r / 10) * 0.53, circle_y - (circle_r - circle_r / 10) * 0.85, circle_x + (circle_r - circle_r / 10) * 0.53, circle_y + (circle_r - circle_r / 10) * 0.85);//右边线
         setcolor(BLACK);//线条颜色
-        setlinewidth(circle_r / 100);//线条粗细
+        setlinewidth(2);//线条粗细
         ege_circle(circle_x, circle_y, circle_r - circle_r / 10);//描边
     }//复原
 

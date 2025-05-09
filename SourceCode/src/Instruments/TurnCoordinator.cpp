@@ -326,13 +326,15 @@ void rightellipse(double circle_x, double circle_y, double circle_r, double angl
     float y3_2 = circle_y + (8 * circle_r / 27) * sin(72.571 * M_PI / 180); // ≈circle_y + (8*circle_r/27) * sin(72.571°)
     float x4_2 = circle_x + (5 * circle_r / 6) * 1.05 * cos(81.428 * M_PI / 180); // ≈circle_x + (5*circle_r/6) * cos(91.428°)
     float y4_2 = circle_y + (8 * circle_r / 27) * 0.95 * sin(91.428 * M_PI / 180); // ≈circle_y + (8*circle_r/27) * sin(91.428°)
+    
+    setlinewidth(circle_r / 300 * 4);//线条粗细
     //setcolor(EGEACOLOR(255, 0x00292926));
     setcolor(BLACK);
     // 连接七分之三处
     ege_line(x3_1, y3_1, x3_2, y3_2);//黑线
     // 连接七分之四处
     ege_line(x4_1, y4_1, x4_2, y4_2);//黑线
-    setlinewidth(4);//线条粗细
+    
     setcolor(EGEARGB(40, 255, 255, 255));
     ege_arc(circle_x - circle_r * 5 / 6, circle_y - circle_r * 7.3 / 27, circle_r * 10 / 6, circle_r * 16 / 27, 22, 136);//白色反光
     ege_arc(circle_x - circle_r * 5 / 6, circle_y - circle_r * 6.8 / 27, circle_r * 10 / 6, circle_r * 16 / 27, 22, 136);//白色反光
