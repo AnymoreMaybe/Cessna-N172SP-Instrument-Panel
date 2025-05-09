@@ -3,7 +3,10 @@
 #include <thread>
 #include <mutex>
 #include "xplaneConnect.h" // 保留必要的头文件包含
+
+#ifndef MYIP
 #define MYIP "127.0.0.1"
+#endif
 
 using namespace std;
 
