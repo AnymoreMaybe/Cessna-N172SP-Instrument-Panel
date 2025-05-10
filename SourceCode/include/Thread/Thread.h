@@ -27,6 +27,7 @@ struct DashboardData {
     // 其他仪表盘数据可在此继续添加
     float Oilc, Oilp;//油温油压
     float I, pressure;//电流，压力
+    float left, right, engine;//左侧右侧油箱，燃油速度
 };
 
 extern DashboardData sharedData;  // 声明全局共享数据

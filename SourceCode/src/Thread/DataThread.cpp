@@ -5,7 +5,7 @@
 DashboardData sharedData;
 
 // 数据传输变量（保持不变）
-int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1;
+int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1=1, sizefu2=1,sizeeng=1;
 
 // 数据获取线程函数
 void xplaneDataThread() {
@@ -34,7 +34,9 @@ void xplaneDataThread() {
             getDREF(sock, "sim/flightmodel/engine/ENGN_oil_press_psi", &sharedData.Oilp, &sizedf2);//油压
             getDREF(sock, "sim/flightmodel/engine/ENGN_bat_amp", &sharedData.I, &sizedr1);//电流
             getDREF(sock, "sim/cockpit/misc/vacuum", &sharedData.pressure, &sizedr2);//压力
-
+            getDREF(sock, "sim/flightmodel/weight/m_fuel1", &sharedData.left, &sizefu1);//左侧燃油
+            getDREF(sock, "sim/flightmodel/weight/m_fuel2", &sharedData.right, &sizefu2);//右侧燃油
+            getDREF(sock, "sim/flightmodel/engine/ENGN_FF_", &sharedData.engine, &sizeeng);//右侧燃油
             sharedData.pitch = -sharedData.pitch;
             sharedData.roll = (-sharedData.roll) * static_cast<float>(M_PI) / 180.0f;
             // 离开作用域时，std::lock_guard 会自动解锁
