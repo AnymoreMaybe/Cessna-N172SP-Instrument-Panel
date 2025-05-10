@@ -20,10 +20,10 @@ extern "C" {
 #include <thread>
 #include <windows.h>
 
-//void drefThreadFunction(XPCSocket sock, float* vor1hdef, int* sizedf1, float* vor1dr, int* sizedr1) {
-//    getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", vor1hdef, sizedf1);
-//    getDREF(sock, "sim/cockpit/radios/nav1_fromto", vor1dr, sizedr1);
-//}
+void drefThreadFunction(XPCSocket sock, float* left, int* sizefu1, float* right, int* sizefu2) {
+    getDREF(sock, "sim/flightmodel/weight/m_fuel1", left, sizefu1);
+    getDREF(sock, "sim/flightmodel/weight/m_fuel2", right, sizefu2);
+}
 
 int main()
 {
@@ -40,8 +40,8 @@ int main()
 
     const char* IP = MYIP;      //IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
-    //float vor1hdef = 0, vor1dr = 0;
-    //int sizedf1 = 1, sizedr1;
+    float left = 0, right = 0;
+    int sizefu1 = 1, sizefu2=1;
 
 
     float scale = 1.0f; // 缩放比例变量
@@ -89,7 +89,7 @@ int main()
         // 修改绘制位置（添加偏移量）
         drawFUI(newWidth / 2.0f - offsetX,
             newHeight / 2.0f - offsetY,
-            newHeight * 0.4f * scale, 0);
+            newHeight * 0.4f * scale, left,right);
 
     }
     getch();
