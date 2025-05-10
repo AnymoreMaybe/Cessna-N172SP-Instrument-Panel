@@ -64,13 +64,13 @@ void draw_frameworkPHI() {
 	setfillcolor(BLACK);*/
 
 	//灰色下
-	setlinewidth(14);
+	setlinewidth(14 * r / 250.0);
 	setcolor(EGEARGB(255, 49, 215, 46));
 	//x - r * 0.95, y - r * 0.95, 1.9 * r, 1.9 * r, 57, 68
 	ege_arc(x - r * 0.8, y - r * 0.8, 1.6 * r, 1.6 * r, -77, 53);
-	setlinewidth(20);
+	setlinewidth(20 * r / 250.0);
 	ege_arc(x - r * 0.71, y - r * 0.71, 1.42 * r, 1.42 * r, -77, 37);
-	setlinewidth(7);
+	setlinewidth(7 * r / 250.0);
 	ege_arc(x - r * 0.76, y - r * 0.76, 1.52 * r, 1.52 * r, -77, 44);
 
 
@@ -93,7 +93,7 @@ void draw_frameworkPHI() {
 		double endY = y + (r * 0.95 * sin(radian));
 
 		// 绘制刻度线
-		setlinewidth(6);
+		setlinewidth(6 * r / 250.0);
 		ege_line(startX, startY, endX, endY);
 	}
 
@@ -118,13 +118,13 @@ void draw_frameworkPHI() {
 		if (i == 27) {
 			//特殊刻度
 			setcolor(RED);
-			setlinewidth(7);
+			setlinewidth(7 * r / 250.0);
 			ege_line(startX - (r * 0.08 * cos(radian)), startY - (r * 0.08 * sin(radian)), endX, endY);
 			setcolor(WHITE);
-			setlinewidth(3);
+			setlinewidth(3 * r / 250.0);
 			continue;
 		}
-		setlinewidth(3);
+		setlinewidth(3 * r / 250.0);
 		ege_line(startX, startY, endX, endY);
 	}
 
@@ -172,7 +172,7 @@ void draw_kuangPHI() {
 	int circle_y = y;
 
 	setcolor(BLACK);//描边颜色
-	setlinewidth(15);//线条粗细
+	setlinewidth(15 * r / 250.0);//线条粗细
 	ege_circle(circle_x, circle_y, circle_r + circle_r / 10);//描边
 
 	ege_point p5 = { circle_x - circle_r - circle_r / 10 + circle_r / 30 * 11 ,circle_y - circle_r - circle_r / 10 + circle_r / 30 * 11 };
@@ -182,7 +182,7 @@ void draw_kuangPHI() {
 	//最外圈
 
 	setcolor(BLACK);//描边颜色
-	setlinewidth(2);//线条粗细
+	setlinewidth(2 * r / 250.0);//线条粗细
 	ege_circle(circle_x, circle_y, circle_r + circle_r * 3 / 150);//描边
 
 	ege_point p6 = { circle_x - circle_r - circle_r / 300 * 2 + circle_r / 30 * 9 ,circle_y - circle_r - circle_r / 300 * 2 + circle_r / 30 * 9 };
@@ -190,7 +190,7 @@ void draw_kuangPHI() {
 	ege_fillrect(circle_x - circle_r - circle_r / 300 * 6, circle_y - circle_r - circle_r / 300 * 6, 2 * (circle_r + circle_r / 300 * 6), 2 * (circle_r + circle_r / 300 * 6));
 	//第二圈
 
-	setlinewidth(14);//线条粗细
+	setlinewidth(14 * r / 250.0);//线条粗细
 	setfillcolor(EGERGB(50, 50, 50));//填充为灰色
 	ege_circle(circle_x, circle_y, circle_r - circle_r / 30);//描边
 
@@ -317,7 +317,7 @@ void screwPHI()//螺丝
 }//螺丝
 
 void numberPanelPHI() {
-	setlinewidth(0.01);
+	setlinewidth(0.01 * r / 250.0);
 	setcolor(EGEARGB(255, 122, 122, 122));
 	ege_rectangle(x - r / 2, y + r / 6, r, r / 4);
 	ege_fillrect(x - r / 2, y + r / 6, r, r / 4);
