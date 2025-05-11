@@ -18,4 +18,4 @@ void drawScale2(double circle_x, double circle_y, double circle_r);
 void leftzhizhen(double circle_x, double circle_y, double circle_r, double angle);
 void rightzhizhen(double circle_x, double circle_y, double circle_r, double angle);
 void cover(double circle_x, double circle_y, double circle_r);
-void screwc(double centerX, double centerY, double dialRadius);
+void screwcVBT(double centerX, double centerY, double dialRadius);

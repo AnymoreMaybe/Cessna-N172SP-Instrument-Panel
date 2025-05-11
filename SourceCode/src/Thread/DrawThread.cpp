@@ -15,7 +15,7 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
     float myscale = 1.0f;
     bool rightButtonDown = false;
     float offsetX = 0.0f, offsetY = 0.0f;
-    const float MOVE_SPEED = 20.0f;
+    const float MOVE_SPEED = 50.0f;
     const float base_width = 2560.0f, base_height = 1600.0f;
 
     ege_enable_aa(true);
@@ -34,7 +34,7 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
                     rightButtonDown = msg.is_down() ? true : (msg.is_up() ? false : rightButtonDown);
                 }
                 if (rightButtonDown && msg.is_wheel()) {
-                    myscale = std::clamp(myscale + msg.wheel * 0.001f, 0.6f, 10.0f);
+                    myscale = std::clamp(myscale + msg.wheel * 0.001f, 0.9f, 10.0f); // 规定缩放倍数为0.9f-10.0f
                 }
                 
             }
@@ -91,11 +91,11 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
             // 左侧仪表
             // FUI(油量表)
             auto [fu_x, fu_y, fq_size] = calcInstrumentParams(232.0f, 786.0f, 111.0f);
-            drawFUI(fu_x, fu_y, fq_size, 0);
+            drawFUI(fu_x, fu_y, fq_size, sharedData.left, sharedData.right);
 
             // TFF(排气温度燃油)
             auto [ff_x, ff_y, ff_size] = calcInstrumentParams(533.0f, 786.0f, 111.0f);
-            drawTFF(ff_x, ff_y, ff_size, 0);
+            drawTFF(ff_x, ff_y, ff_size, sharedData.engine);
 
             // VBT(电流压力）
             auto [vbt_x, vbt_y, vbt_size] = calcInstrumentParams(533.0f, 1101.0f, 120.0f);

@@ -90,7 +90,7 @@ void g2(double circle_x, double circle_y, double circle_r) {
     //    ege_setpattern_ellipsegradient(p4, EGERGB(230, 230, 230), circle_x + circle_r * 43 / 48 - circle_r / 10, circle_y + circle_r * 21 * 1.01 / 24 - circle_r / 10, circle_r / 6, circle_r / 6, EGEACOLOR(0xFF, 0x000000));
     //    ege_fillrect(circle_x + circle_r * 43 / 48 - circle_r / 10, circle_y + circle_r * 21 / 24 - circle_r / 10, circle_r / 4, circle_r / 4);//右下角
     //}//螺丝
-    screwc(circle_x, circle_y, circle_r);
+    screwcVBT(circle_x, circle_y, circle_r);
 
     setfillcolor(EGERGB(0, 0, 0));//黑色,不透
     {
@@ -274,4 +274,113 @@ void cover(double circle_x,double circle_y,double circle_r) {
     outtextxy((circle_x + circle_r * 0.55), circle_y - circle_r / 3, "A");
     outtextxy((circle_x + circle_r * 0.55), circle_y - circle_r / 12, "M");
     outtextxy((circle_x + circle_r * 0.55), circle_y + circle_r / 6, "P");
+}
+
+void screwcVBT(double centerX, double centerY, double dialRadius)
+{
+    // 使用float保证计算精度（根据需求可改为double）
+    const float DIAL_RADIUS_F = (float)dialRadius;
+    const float CENTER_X_F = (float)centerX;
+    const float CENTER_Y_F = (float)centerY;
+
+    // 参数化定义（精确到小数点后6位）
+    const float SCREW_OFFSET = DIAL_RADIUS_F * 0.055555556f; // 1/18
+    const float ELLIPSE_OFFSET_X = -DIAL_RADIUS_F * 0.111111111f; // -1/9
+    const float ELLIPSE_OFFSET_Y = -DIAL_RADIUS_F * 0.166666667f; // -1/6
+    const float ELLIPSE_SIZE = DIAL_RADIUS_F * 0.277777778f;  // 5/18
+    const float RECT_OFFSET_X = DIAL_RADIUS_F * 0.222222222f;  // 2/9
+    const float RECT_OFFSET_Y = DIAL_RADIUS_F * 0.333333333f;  // 1/3
+    const float RECT_WIDTH = DIAL_RADIUS_F * 0.555555556f;   // 5/9
+    const float RECT_HEIGHT = DIAL_RADIUS_F * 0.611111111f;  // 11/18
+    const float CROSS_OFFSET1 = DIAL_RADIUS_F * 0.055555556f;  // 1/18
+    const float CROSS_OFFSET2 = DIAL_RADIUS_F * 0.027777778f;  // 1/36
+    const float LINE_WIDTH = DIAL_RADIUS_F * 0.016666667f;  // 1/60
+
+    ege_enable_aa(TRUE);
+
+    // 绘制函数（使用浮点坐标）
+    auto draw_screw = [&](float cx, float cy) {
+        // 精确到小数点后6位的渐变参数
+        ege_setpattern_ellipsegradient(
+            ege_point{ roundf(cx), roundf(cy) }, // 最终转整数
+            EGEACOLOR(0xFF, BLACK),
+            roundf(cx + ELLIPSE_OFFSET_X),
+            roundf(cy + ELLIPSE_OFFSET_Y),
+            roundf(ELLIPSE_SIZE),
+            roundf(ELLIPSE_SIZE),
+            EGEACOLOR(0, WHITE)
+        );
+        ege_fillrect(
+            roundf(cx - RECT_OFFSET_X),
+            roundf(cy - RECT_OFFSET_Y),
+            roundf(RECT_WIDTH),
+            roundf(RECT_HEIGHT)
+        );
+
+        // 灰色渐变层（精确尺寸调整）
+        const float adjusted_size = ELLIPSE_SIZE - DIAL_RADIUS_F * 0.055555556f; // 替代原-10
+        ege_setpattern_ellipsegradient(
+            ege_point{
+              roundf(cx - SCREW_OFFSET * 0.5f),
+                roundf(cy - SCREW_OFFSET * 0.5f)
+            },
+            EGEACOLOR(0xFF, EGERGB(170, 170, 170)),
+            roundf(cx + ELLIPSE_OFFSET_X),
+            roundf(cy + ELLIPSE_OFFSET_Y),
+            roundf(adjusted_size),
+            roundf(adjusted_size),
+            EGEACOLOR(0xFF, EGERGB(20, 20, 20))
+        );
+        ege_fillrect(
+            roundf(cx - RECT_OFFSET_X),
+            roundf(cy - RECT_OFFSET_Y),
+            roundf(RECT_WIDTH),
+            roundf(RECT_HEIGHT)
+        );
+
+        // 十字线（亚像素级精度）
+        setcolor(EGERGB(30, 30, 30));
+        setlinewidth(roundf(LINE_WIDTH));
+
+        const float cross_y = cy - CROSS_OFFSET2 * 2.0f;
+        ege_line(
+            roundf(cx - CROSS_OFFSET1), roundf(cross_y),
+            roundf(cx + CROSS_OFFSET1), roundf(cross_y)
+        );
+
+        const float cross_x = cx;
+        const float cross_y_start = cy + CROSS_OFFSET2 / 4;
+        const float cross_y_end = cy - CROSS_OFFSET2 * 4.0f;
+        ege_line(
+            roundf(cross_x), roundf(cross_y_start),
+            roundf(cross_x), roundf(cross_y_end)
+        );
+        };
+
+    // 计算四个螺丝中心坐标（浮点运算）
+    const float screw_radius = DIAL_RADIUS_F - SCREW_OFFSET;
+
+    // 左上
+    draw_screw(
+        CENTER_X_F - screw_radius,
+        CENTER_Y_F - DIAL_RADIUS_F
+    );
+
+    // 右上
+    draw_screw(
+        CENTER_X_F + screw_radius,
+        CENTER_Y_F - DIAL_RADIUS_F
+    );
+
+    // 右下
+    draw_screw(
+        CENTER_X_F + screw_radius,
+        CENTER_Y_F + DIAL_RADIUS_F
+    );
+
+    // 左下（新增）
+    draw_screw(
+        CENTER_X_F - screw_radius,
+        CENTER_Y_F + DIAL_RADIUS_F
+    );
 }

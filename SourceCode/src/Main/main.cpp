@@ -2,7 +2,7 @@
 #include "xplaneConnect.h"
 #ifndef WIN32
 #include <Windows.h>
-#endif
+#endif 
 
 #ifdef __cplusplus
 extern "C" {
