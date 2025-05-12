@@ -1,17 +1,12 @@
 ﻿#include "Thread.h"//需要修改附加包含目录的内容
 #include "xplaneConnect.h" //插件的头文件
 
-// 数据传输变量（保持不变）
-int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1=1, sizefu2=1,sizeeng=1;
-int sizei = 1, sizepress = 1;
 //定义数据共享结构体
 DashboardData sharedData;
 
-// 数据传输变量（保持不变）
-int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1=1, sizefu2=1,sizeeng=1,sizevdf=1;
-
 // 数据获取线程函数
 void xplaneDataThread() {
+
     const char* IP = MYIP;      // IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
 
@@ -21,7 +16,7 @@ void xplaneDataThread() {
         "sim/flightmodel/position/phi",            // roll
         "sim/cockpit2/gauges/indicators/altitude_ft_pilot",  // heightAM
         "sim/flightmodel/position/indicated_airspeed",       // airspeed
-        "sim/flightmodel/velocity/vh_ind",         // verticalSpeed
+        "sim/flightmodel/position/vh_ind_fpm",         // verticalSpeed
         "sim/cockpit2/gauges/indicators/turn_rate_heading_deg_pilot",  // turn_rate
         "sim/cockpit2/gauges/indicators/slip_deg", // turn_rate2
         "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", // heading
@@ -36,24 +31,27 @@ void xplaneDataThread() {
         "sim/flightmodel/weight/m_fuel1",          // left
         "sim/flightmodel/weight/m_fuel2",          // right
         "sim/flightmodel/engine/ENGN_FF_",         // engine
+        "sim/cockpit/radios/nav1_vdef_dot"         // vor1vdf
     };
-    const unsigned char numDrefs = sizeof(drefs) / sizeof(drefs[0]);
 
+    float* values[20];
+
+    unsigned char count = 20;
+
+    int sizes[20];
+
+    for (int i = 0; i < 20; i++)
+    {
+        sizes[i] = 1;
+        values[i] = (float*)malloc(1 * sizeof(float));
+
+    }
     for (; is_run();) {
         {
             std::lock_guard<std::mutex> lock(sharedData.mtx);
 
-            // 动态分配存储空间
-            float** values = new float* [numDrefs];  // 每个 DREF 的值数组
-            int sizes[numDrefs];                    // 每个 DREF 的数据长度
-
-            // 初始化指针数组
-            for (int i = 0; i < numDrefs; ++i) {
-                values[i] = nullptr;
-            }
-
-            // 调用 getDREFs 函数（注意参数顺序）
-            int result = getDREFs(sock, drefs, values, numDrefs, sizes);
+            // 调用 getDREFs 函数
+            int result = getDREFs(sock, drefs, values, count, sizes);
 
             // 错误处理
             if (result < 0) {
@@ -61,34 +59,29 @@ void xplaneDataThread() {
             }
             else {
                 // 解析数据（需严格对应 drefs 顺序）
-                if (values[0] && sizes[0] > 0)  sharedData.pitch = -values[0][0];
-                if (values[1] && sizes[1] > 0)  sharedData.roll = (-values[1][0]) * static_cast<float>(M_PI) / 180.0f;
-                if (values[2] && sizes[2] > 0)  sharedData.heightAM = values[2][0];
-                if (values[3] && sizes[3] > 0)  sharedData.airspeed = values[3][0];
-                if (values[4] && sizes[4] > 0)  sharedData.verticalSpeed = values[4][0];
-                if (values[5] && sizes[5] > 0)  sharedData.turn_rate = values[5][0];
-                if (values[6] && sizes[6] > 0)  sharedData.turn_rate2 = values[6][0];
-                if (values[7] && sizes[7] > 0)  sharedData.heading = values[7][0];
-                if (values[8] && sizes[8] > 0)  sharedData.vor1hdef = values[8][0];
-                if (values[9] && sizes[9] > 0)  sharedData.vor2hdef = values[9][0];
-                if (values[10] && sizes[10] > 0) sharedData.vor1dr = values[10][0];
-                if (values[11] && sizes[11] > 0) sharedData.vor2dr = values[11][0];
-                if (values[12] && sizes[12] > 0) sharedData.Oilc = values[12][0];
-                if (values[13] && sizes[13] > 0) sharedData.Oilp = values[13][0];
-                if (values[14] && sizes[14] > 0) sharedData.I = values[14][0];
-                if (values[15] && sizes[15] > 0) sharedData.pressure = values[15][0];
-                if (values[16] && sizes[16] > 0) sharedData.left = values[16][0];
-                if (values[17] && sizes[17] > 0) sharedData.right = values[17][0];
-                if (values[18] && sizes[18] > 0) sharedData.engine = values[18][0];
+                sharedData.pitch = -values[0][0];
+                sharedData.roll = (-values[1][0]) * static_cast<float>(M_PI) / 180.0f;
+                sharedData.heightAM = values[2][0];
+                sharedData.airspeed = values[3][0];
+                sharedData.verticalSpeed = values[4][0];
+                sharedData.turn_rate = values[5][0];
+                sharedData.turn_rate2 = values[6][0];
+                sharedData.heading = values[7][0];
+                sharedData.vor1hdef = values[8][0];
+                sharedData.vor2hdef = values[9][0];
+                sharedData.vor1dr = values[10][0];
+                sharedData.vor2dr = values[11][0];
+                sharedData.Oilc = values[12][0];
+                sharedData.Oilp = values[13][0];
+                sharedData.I = values[14][0];
+                sharedData.pressure = values[15][0];
+                sharedData.left = values[16][0];
+                sharedData.right = values[17][0];
+                sharedData.engine = values[18][0];
+                sharedData.vor1vdf = values[19][0];
             }
-
-            // 释放内存（假设值数组是 new[] 分配的）
-            for (int i = 0; i < numDrefs; ++i) {
-                if (values[i]) delete[] values[i];
-            }
-            delete[] values;
         }
-        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
 }
 
