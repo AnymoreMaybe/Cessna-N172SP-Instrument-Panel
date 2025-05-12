@@ -19,7 +19,7 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
 
     ege_enable_aa(true);
 
-    for (; is_run(); delay_fps(30)) {
+    for (; is_run(); delay_fps(60)) {
         cleardevice();
 
         // 加锁保护共享数据
