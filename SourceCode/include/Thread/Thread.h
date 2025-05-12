@@ -7,7 +7,7 @@
 #include "xplaneConnect.h" // 保留必要的头文件包含
 
 #ifndef MYIP
-#define MYIP "127.0.0.1"
+#define MYIP "10.83.75.189"
 #endif
 
 using namespace std;
@@ -33,6 +33,7 @@ struct DashboardData {
 };
 
 extern DashboardData sharedData;  // 声明全局共享数据
+
 
 // 数据获取线程函数声明（原 xplaneDataThread）
 void xplaneDataThread();
