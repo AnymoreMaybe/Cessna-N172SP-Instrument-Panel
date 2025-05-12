@@ -7,7 +7,7 @@
 #include "xplaneConnect.h" // 保留必要的头文件包含
 
 #ifndef MYIP
-#define MYIP "10.83.75.189"
+#define MYIP "127.0.0.1"
 #endif
 
 using namespace std;
@@ -26,13 +26,27 @@ struct DashboardData {
     std::mutex mtx;          // 互斥锁，用于保护数据访问
     mouse_msg msg;
     float pitch, roll, heightAM, airspeed, verticalSpeed, turn_rate, turn_rate2, heading, vor1hdef, vor2hdef, vor1dr, vor2dr;
-    // 其他仪表盘数据可在此继续添加
-    float Oilc, Oilp;//油温油压
-    float I, pressure;//电流，压力
-    float left, right, engine;//左侧右侧油箱，燃油速度
+    // 其他仪表盘数据
+    float Oilc, Oilp;        // 油温油压
+    float I, pressure;       // 电流，压力
+    float left, right, engine; // 左侧右侧油箱，燃油速度
+
+    // 添加标志变量，表示数据是否有效
+    bool dataValid;
+
+    // 构造函数初始化所有数据
+    DashboardData() :
+        pitch(0), roll(0), heightAM(0), airspeed(0), verticalSpeed(0),
+        turn_rate(0), turn_rate2(0), heading(0), vor1hdef(0), vor2hdef(0),
+        vor1dr(0), vor2dr(0), Oilc(0), Oilp(0), I(0), pressure(0),
+        left(0), right(0), engine(0), dataValid(false) {
+    }
 };
 
 extern DashboardData sharedData;  // 声明全局共享数据
+
+// 检查数据是否在合理范围内的辅助函数
+bool isValidFloatThread(float value);
 
 // 数据获取线程函数声明（原 xplaneDataThread）
 void xplaneDataThread();
