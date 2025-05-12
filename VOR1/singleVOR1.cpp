@@ -20,9 +20,10 @@ extern "C" {
 #include <thread>
 #include <windows.h>
 
-void drefThreadFunction(XPCSocket sock, float* vor1hdef, int* sizedf1, float* vor1dr, int* sizedr1) {
+void drefThreadFunction(XPCSocket sock, float* vor1hdef, int* sizedf1, float* vor1dr, int* sizedr1, float* vor1vdf, int* sizevdf) {
     getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", vor1hdef, sizedf1);
     getDREF(sock, "sim/cockpit/radios/nav1_fromto", vor1dr, sizedr1);
+    getDREF(sock, "sim/cockpit/radios/nav2_fromto", vor1vdf, sizevdf);
 }
 
 int main()
@@ -40,8 +41,8 @@ int main()
 
     const char* IP = MYIP;      //IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
-    float vor1hdef = 0, vor1dr = 0;
-    int sizedf1 = 1, sizedr1 = 1;
+    float vor1hdef = 0, vor1dr = 0,vor1vdf=0;
+    int sizedf1 = 1, sizedr1 = 1,sizevdf=1;
 
 
     float scale = 1.0f; // 缩放比例变量
@@ -90,7 +91,7 @@ int main()
         drawVOR1(newWidth / 2.0f - offsetX,
             newHeight / 2.0f - offsetY,
             newHeight * 0.4f * scale,
-            vor1hdef, (int)vor1dr);
+            vor1hdef, (int)vor1dr,vor1vdf);
 
     }
     getch();

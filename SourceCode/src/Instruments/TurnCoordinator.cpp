@@ -74,7 +74,6 @@ void drawTC(double x0, double y0, double r,double turn_rate, double turn_rate2)
         if (turn_rate2 < -8) {
             turn_rate2 = -8;
         }
-        turn_rate2 = -8;
         turn_rate2 = (turn_rate2 * 3 + 90) * M_PI / 180;
         rightellipse(circle_x, circle_y, circle_r, turn_rate2);//小球
        /* turn_rate *= 0.6;*/

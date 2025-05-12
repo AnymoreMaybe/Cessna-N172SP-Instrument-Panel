@@ -7,6 +7,9 @@ int sizei = 1, sizepress = 1;
 //定义数据共享结构体
 DashboardData sharedData;
 
+// 数据传输变量（保持不变）
+int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1=1, sizefu2=1,sizeeng=1,sizevdf=1;
+
 // 数据获取线程函数
 void xplaneDataThread() {
     const char* IP = MYIP;      // IP Address of computer running X-Plane
