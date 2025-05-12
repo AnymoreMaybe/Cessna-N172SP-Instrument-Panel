@@ -1,130 +1,52 @@
 ﻿#include "Thread.h"//需要修改附加包含目录的内容
 #include "xplaneConnect.h" //插件的头文件
 
+// 数据传输变量（保持不变）
+int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1=1, sizefu2=1,sizeeng=1;
 //定义数据共享结构体
 DashboardData sharedData;
 
-// 数据传输变量（保持不变）
-int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1=1, sizefu2=1,sizeeng=1;
-
- // 数据获取线程函数
+// 数据获取线程函数
 void xplaneDataThread() {
-    const char* IP = MYIP;      // X-Plane运行计算机的IP地址
+    //获取IP 
+    const char* IP = MYIP;      //IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
 
-    // 数据传输变量
-    int dataSize = 1;  // 所有数据项使用统一的大小
-
-    // 重试连接的次数限制
-    int maxRetries = 3;
-    int currentRetry = 0;
-
-    // 数据有效性检查用的临时变量
-    float tempData[20] = { 0 };  // 假设我们最多有20个数据项
-
     for (; is_run();) {
-        bool dataReadSuccess = true;
-
-        try {
-            // 尝试读取所有数据项到临时数组
-            if (getDREF(sock, "sim/flightmodel/position/theta", &tempData[0], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/position/phi", &tempData[1], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit2/gauges/indicators/altitude_ft_pilot", &tempData[2], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/position/indicated_airspeed", &tempData[3], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/position/vh_ind_fpm", &tempData[4], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit2/gauges/indicators/turn_rate_heading_deg_pilot", &tempData[5], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit2/gauges/indicators/slip_deg", &tempData[6], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", &tempData[7], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", &tempData[8], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit/radios/nav2_hdef_dot", &tempData[9], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit/radios/nav1_fromto", &tempData[10], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit/radios/nav2_fromto", &tempData[11], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/engine/ENGN_oil_temp_c", &tempData[12], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/engine/ENGN_oil_press_psi", &tempData[13], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/engine/ENGN_bat_amp", &tempData[14], &dataSize) != 0 &&
-                getDREF(sock, "sim/cockpit/misc/vacuum", &tempData[15], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/weight/m_fuel1", &tempData[16], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/weight/m_fuel2", &tempData[17], &dataSize) != 0 &&
-                getDREF(sock, "sim/flightmodel/engine/ENGN_FF_", &tempData[18], &dataSize) != 0) {
-
-                // 验证所有数据是否在合理范围内
-                bool allDataValid = true;
-                for (int i = 0; i < 19; i++) {
-                    if (!isValidFloatThread(tempData[i])) {
-                        allDataValid = false;
-                        break;
-                    }
-                }
-
-                if (allDataValid) {
-                    // 数据有效，更新共享数据结构
-                    std::lock_guard<std::mutex> lock(sharedData.mtx);
-
-                    sharedData.pitch = -tempData[0];  // 注意正负号调整
-                    sharedData.roll = (-tempData[1]) * static_cast<float>(M_PI) / 180.0f;
-                    sharedData.heightAM = tempData[2];
-                    sharedData.airspeed = tempData[3];
-                    sharedData.verticalSpeed = tempData[4];
-                    sharedData.turn_rate = tempData[5];
-                    sharedData.turn_rate2 = tempData[6];
-                    sharedData.heading = tempData[7];
-                    sharedData.vor1hdef = tempData[8];
-                    sharedData.vor2hdef = tempData[9];
-                    sharedData.vor1dr = tempData[10];
-                    sharedData.vor2dr = tempData[11];
-                    sharedData.Oilc = tempData[12];
-                    sharedData.Oilp = tempData[13];
-                    sharedData.I = tempData[14];
-                    sharedData.pressure = tempData[15];
-                    sharedData.left = tempData[16];
-                    sharedData.right = tempData[17];
-                    sharedData.engine = tempData[18];
-
-                    sharedData.dataValid = true;
-                    currentRetry = 0;  // 重置重试计数
-                }
-                else {
-                    dataReadSuccess = false;
-                }
-            }
-            else {
-                dataReadSuccess = false;
-            }
-
-            if (!dataReadSuccess) {
-                currentRetry++;
-                if (currentRetry > maxRetries) {
-                    // 尝试重新连接
-                    closeUDP(sock);
-                    std::this_thread::sleep_for(std::chrono::milliseconds(500));
-                    sock = openUDP(IP);
-
-                    currentRetry = 0;
-                }
-
-                // 如果数据读取失败，标记数据为无效
-                std::lock_guard<std::mutex> lock(sharedData.mtx);
-                sharedData.dataValid = false;
-            }
-        }
-        catch (const std::exception& e) {
-            std::cerr << "数据获取异常: " << e.what() << std::endl;
-
-            // 发生异常时标记数据为无效
+        {
+            //使用 sharedData.mtx
             std::lock_guard<std::mutex> lock(sharedData.mtx);
-            sharedData.dataValid = false;
+            // 获取数据
+            getDREF(sock, "sim/flightmodel/position/theta", &sharedData.pitch, &sizepc);
+            getDREF(sock, "sim/flightmodel/position/phi", &sharedData.roll, &sizepc);
+            getDREF(sock, "sim/cockpit2/gauges/indicators/altitude_ft_pilot", &sharedData.heightAM, &sizeheight);
+            getDREF(sock, "sim/flightmodel/position/indicated_airspeed", &sharedData.airspeed, &sizeas);
+            getDREF(sock, "sim/flightmodel/velocity/vh_ind", &sharedData.verticalSpeed, &sizevs);
+            getDREF(sock, "sim/cockpit2/gauges/indicators/turn_rate_heading_deg_pilot", &sharedData.turn_rate, &sizetr);
+            getDREF(sock, "sim/cockpit2/gauges/indicators/slip_deg", &sharedData.turn_rate2, &sizetr2);
+            getDREF(sock, "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", &sharedData.heading, &sizehg);
+            getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", &sharedData.vor1hdef, &sizedf1);
+            getDREF(sock, "sim/cockpit/radios/nav2_hdef_dot", &sharedData.vor2hdef, &sizedf2);
+            getDREF(sock, "sim/cockpit/radios/nav1_fromto", &sharedData.vor1dr, &sizedr1);
+            getDREF(sock, "sim/cockpit/radios/nav2_fromto", &sharedData.vor2dr, &sizedr2);
+            getDREF(sock, "sim/flightmodel/engine/ENGN_oil_temp_c", &sharedData.Oilc, &sizedf1);//油温
+            getDREF(sock, "sim/flightmodel/engine/ENGN_oil_press_psi", &sharedData.Oilp, &sizedf2);//油压
+            getDREF(sock, "sim/flightmodel/engine/ENGN_bat_amp", &sharedData.I, &sizedr1);//电流
+            getDREF(sock, "sim/cockpit/misc/vacuum", &sharedData.pressure, &sizedr2);//压力
+            getDREF(sock, "sim/flightmodel/weight/m_fuel1", &sharedData.left, &sizefu1);//左侧燃油
+            getDREF(sock, "sim/flightmodel/weight/m_fuel2", &sharedData.right, &sizefu2);//右侧燃油
+            getDREF(sock, "sim/flightmodel/engine/ENGN_FF_", &sharedData.engine, &sizeeng);//右侧燃油
+            sharedData.pitch = -sharedData.pitch;
+            sharedData.roll = (-sharedData.roll) * static_cast<float>(M_PI) / 180.0f;
+
+            if (getDREF(sock, "sim/flightmodel/position/theta", &sharedData.pitch, &sizepc) < 0) {
+                sock = openUDP(IP);
+            }
+            // 离开作用域时，std::lock_guard 会自动解锁
         }
-
-        // 自适应休眠时间：如果数据读取成功，使用较短的间隔；否则使用较长的间隔
-        std::this_thread::sleep_for(std::chrono::milliseconds(dataReadSuccess ? 20 : 100));
+        // 适当的延时，避免过于频繁地获取数据
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
-
-    // 确保在退出前关闭套接字
-    closeUDP(sock);
-}
-
-bool isValidFloatThread(float value) {
-    return !std::isnan(value) && !std::isinf(value);
 }
 
 // 将未完成的版本注释
