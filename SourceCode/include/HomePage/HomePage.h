@@ -24,3 +24,8 @@
 void drawHomePage(float width, float height);
 void bigshadow(float  CENTER_X, float CENTER_Y, float DIAL_RADIUS);
 void smallscrew(float CENTER_X, float CENTER_Y, float DIAL_RADIUS);
+void shadowHomepage(float CENTER_X, float CENTER_Y, float DIAL_RADIUS);
+void bkshapeHomepage(float x, float y, float h);
+void numberHomepage(float x, float y, float h);
+void buttonHomepage(float x, float y, float h, float button_x);
+void drawPanle(float x, float y, float h);

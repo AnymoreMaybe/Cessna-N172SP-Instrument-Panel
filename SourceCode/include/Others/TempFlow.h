@@ -11,7 +11,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-void drawTFF(double centerX, double centerY, double dialRadius, double angle);
+void drawTFF(double centerX, double centerY, double dialRadius, double engine);
 double updateinputFFI(double current_heading);
 void screwFFI(double centerX, double centerY, double dialRadius);
 void innerCircleFFI(double centerX, double centerY, double dialRadius);
@@ -22,6 +22,6 @@ void drawnumbersFFI(double centerX, double centerY, double dialRadius);
 void anniuFFI(double centerX, double centerY, double dialRadius);
 void buttonFFI(double centerX, double centerY, double dialRadius);
 void leftheadFFI(double current_heading, double centerX, double centerY, double dialRadius);
-void rightheadFFI(double current_heading, double centerX, double centerY, double dialRadius);
+void rightheadFFI(double current_heading, double centerX, double centerY, double dialRadius,double engine);
 
 

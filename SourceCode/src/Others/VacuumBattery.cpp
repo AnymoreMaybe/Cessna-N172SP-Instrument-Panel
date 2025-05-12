@@ -11,10 +11,21 @@ void drawVBT(double circle_x, double circle_y, double circle_r, double angle, do
 //    setbkcolor(WHITE);//背景色白色
     settextjustify(LEFT_TEXT, TOP_TEXT);
     
+
+    {
+        if (angle2 < 3) {
+            angle2 = 3;
+        }
+
+        if (angle2 > 7) {
+            angle2 = 7;
+        }
+    }//限制范围
+
     {
 
-        angle = angle * 31 * M_PI / 240;//电流
-        angle2 = -(angle2 - 5) * 5 * M_PI / 36;//压力
+        angle = angle * M_PI / 240;//电流
+        angle2 = -(angle2 - 5) * 4.5 * M_PI / 36;//压力
         
     }//电流，压力转换公式
     

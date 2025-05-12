@@ -14,7 +14,7 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
     float myscale = 1.0f;
     bool rightButtonDown = false;
     float offsetX = 0.0f, offsetY = 0.0f;
-    const float MOVE_SPEED = 50.0f;
+    const float MOVE_SPEED = 100.0f;
     const float base_width = 2560.0f, base_height = 1600.0f;
 
     ege_enable_aa(true);
