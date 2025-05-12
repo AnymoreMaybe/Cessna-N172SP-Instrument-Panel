@@ -53,8 +53,8 @@ int main()
     for (; is_run(); delay_fps(60)) {
         cleardevice();
         setbkcolor(EGEARGB(255, 105, 103, 101));
-        //std::thread drefThread(drefThreadFunction, sock, &vor1hdef, &sizedf1, &vor1dr, &sizedr1);
-        //drefThread.join();
+        std::thread drefThread(drefThreadFunction, sock, &left, &sizefu1, &right, &sizefu2);
+        drefThread.join();
 
         // 处理所有鼠标消息
         while (mousemsg()) {
