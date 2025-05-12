@@ -2,7 +2,7 @@
 
 #include "VOR1.h"
 
-void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
+void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR,double vdf)
 {
     int width = 2 * x0;
     int height = 2 * y0;
@@ -460,6 +460,13 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR)
     if (dot < -2.5) {
         dot = -2.5;
     }
+    if (vdf > 2.5) {
+        vdf = 2.5;
+    }
+    if (vdf < -2.5) {
+        vdf = -2.5;
+    }
+    drawLine2(width, height, radius,vdf);
     drawLine1(width, height, radius, dot);
 
     //
@@ -585,6 +592,18 @@ void drawLine1(double width, double height, double radius, double dot)
     setcolor(EGERGB(67, 65, 60));
     ege_line(width / 2 + radius * 1.329166 * sin(t * PI / 180 + 0.8 * PI / 180), height / 2 - radius * 0.989583 + radius * 1.329166 * cos(t * PI / 180 + 0.8 * PI / 180), width / 2 + radius * 0.46875 * sin(t * PI / 180 + 2 * PI / 180), height / 2 - radius * 0.989583 + radius * 0.46875 * cos(t * PI / 180 + 2 * PI / 180));//3 64 3 105
     ege_line(width / 2 + radius * 1.329166 * sin(t * PI / 180 - 0.8 * PI / 180), height / 2 - radius * 0.989583 + radius * 1.329166 * cos(t * PI / 180 - 0.8 * PI / 180), width / 2 + radius * 0.46875 * sin(t * PI / 180 - 2 * PI / 180), height / 2 - radius * 0.989583 + radius * 0.46875 * cos(t * PI / 180 - 2 * PI / 180));//3 64 3 105
+
+}
+void drawLine2(double width, double height, double radius,double dot2)
+{
+    double t = dot2 * 7;//10.5
+    setcolor(EGERGB(160, 160, 160));
+    setlinewidth(radius * 0.03125);//6
+    ege_line(width / 2 - radius * 1.015625 + radius * 0.484375 * cos(t * PI / 180), height / 2 + radius * 0.484375 * sin(t * PI / 180), width / 2 - radius * 1.015625 + radius * 1.546875 * cos(t * PI / 180), height / 2 + radius * 1.546875 * sin(t * PI / 180));//102 102
+    setlinewidth(radius * 0.0052083333);
+    setcolor(EGERGB(67, 65, 60));
+    ege_line(width / 2 - radius * 1.015625 + radius * 0.484375 * cos(t * PI / 180 + 2 * PI / 180), height / 2 + radius * 0.484375 * sin(t * PI / 180 + 2 * PI / 180), width / 2 - radius * 1.015625 + radius * 1.546875 * cos(t * PI / 180 + 0.8 * PI / 180), height / 2 + radius * 1.546875 * sin(t * PI / 180 + 0.8 * PI / 180));
+    ege_line(width / 2 - radius * 1.015625 + radius * 0.484375 * cos(t * PI / 180 - 2 * PI / 180), height / 2 + radius * 0.484375 * sin(t * PI / 180 - 2 * PI / 180), width / 2 - radius * 1.015625 + radius * 1.546875 * cos(t * PI / 180 - 0.8 * PI / 180), height / 2 + radius * 1.546875 * sin(t * PI / 180 - 0.8 * PI / 180));
 
 }
 void screwCDI(double DIAL_RADIUS, double CENTER_X, double CENTER_Y)//螺丝
