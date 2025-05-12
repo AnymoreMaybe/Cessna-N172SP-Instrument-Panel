@@ -6,7 +6,6 @@
 #include <cmath>
 #include <stdio.h>
 #include <vector>
-#define MYIP "127.0.0.1"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
