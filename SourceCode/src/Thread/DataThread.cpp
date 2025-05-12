@@ -9,44 +9,83 @@ DashboardData sharedData;
 
 // 数据获取线程函数
 void xplaneDataThread() {
-    //获取IP 
-    const char* IP = MYIP;      //IP Address of computer running X-Plane
+    const char* IP = MYIP;      // IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
+
+    // 定义所有需要获取的 DREF 路径（按顺序）
+    const char* drefs[] = {
+        "sim/flightmodel/position/theta",          // pitch
+        "sim/flightmodel/position/phi",            // roll
+        "sim/cockpit2/gauges/indicators/altitude_ft_pilot",  // heightAM
+        "sim/flightmodel/position/indicated_airspeed",       // airspeed
+        "sim/flightmodel/velocity/vh_ind",         // verticalSpeed
+        "sim/cockpit2/gauges/indicators/turn_rate_heading_deg_pilot",  // turn_rate
+        "sim/cockpit2/gauges/indicators/slip_deg", // turn_rate2
+        "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", // heading
+        "sim/cockpit/radios/nav1_hdef_dot",        // vor1hdef
+        "sim/cockpit/radios/nav2_hdef_dot",        // vor2hdef
+        "sim/cockpit/radios/nav1_fromto",          // vor1dr
+        "sim/cockpit/radios/nav2_fromto",          // vor2dr
+        "sim/flightmodel/engine/ENGN_oil_temp_c",  // Oilc
+        "sim/flightmodel/engine/ENGN_oil_press_psi", // Oilp
+        "sim/flightmodel/engine/ENGN_bat_amp",     // I
+        "sim/cockpit/misc/vacuum",                 // pressure
+        "sim/flightmodel/weight/m_fuel1",          // left
+        "sim/flightmodel/weight/m_fuel2",          // right
+        "sim/flightmodel/engine/ENGN_FF_",         // engine
+    };
+    const unsigned char numDrefs = sizeof(drefs) / sizeof(drefs[0]);
 
     for (; is_run();) {
         {
-            //使用 sharedData.mtx
             std::lock_guard<std::mutex> lock(sharedData.mtx);
-            // 获取数据
-            getDREF(sock, "sim/flightmodel/position/theta", &sharedData.pitch, &sizepc);
-            getDREF(sock, "sim/flightmodel/position/phi", &sharedData.roll, &sizepc);
-            getDREF(sock, "sim/cockpit2/gauges/indicators/altitude_ft_pilot", &sharedData.heightAM, &sizeheight);
-            getDREF(sock, "sim/flightmodel/position/indicated_airspeed", &sharedData.airspeed, &sizeas);
-            getDREF(sock, "sim/flightmodel/velocity/vh_ind", &sharedData.verticalSpeed, &sizevs);
-            getDREF(sock, "sim/cockpit2/gauges/indicators/turn_rate_heading_deg_pilot", &sharedData.turn_rate, &sizetr);
-            getDREF(sock, "sim/cockpit2/gauges/indicators/slip_deg", &sharedData.turn_rate2, &sizetr2);
-            getDREF(sock, "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", &sharedData.heading, &sizehg);
-            getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", &sharedData.vor1hdef, &sizedf1);
-            getDREF(sock, "sim/cockpit/radios/nav2_hdef_dot", &sharedData.vor2hdef, &sizedf2);
-            getDREF(sock, "sim/cockpit/radios/nav1_fromto", &sharedData.vor1dr, &sizedr1);
-            getDREF(sock, "sim/cockpit/radios/nav2_fromto", &sharedData.vor2dr, &sizedr2);
-            getDREF(sock, "sim/flightmodel/engine/ENGN_oil_temp_c", &sharedData.Oilc, &sizedf1);//油温
-            getDREF(sock, "sim/flightmodel/engine/ENGN_oil_press_psi", &sharedData.Oilp, &sizedf2);//油压
-            getDREF(sock, "sim/flightmodel/engine/ENGN_bat_amp", &sharedData.I, &sizei);//电流
-            getDREF(sock, "sim/cockpit/misc/vacuum", &sharedData.pressure, &sizepress);//压力
-            getDREF(sock, "sim/flightmodel/weight/m_fuel1", &sharedData.left, &sizefu1);//左侧燃油
-            getDREF(sock, "sim/flightmodel/weight/m_fuel2", &sharedData.right, &sizefu2);//右侧燃油
-            getDREF(sock, "sim/flightmodel/engine/ENGN_FF_", &sharedData.engine, &sizeeng);//右侧燃油
-            sharedData.pitch = -sharedData.pitch;
-            sharedData.roll = (-sharedData.roll) * static_cast<float>(M_PI) / 180.0f;
 
-            if (getDREF(sock, "sim/flightmodel/position/theta", &sharedData.pitch, &sizepc) < 0) {
-                sock = openUDP(IP);
+            // 动态分配存储空间
+            float** values = new float* [numDrefs];  // 每个 DREF 的值数组
+            int sizes[numDrefs];                    // 每个 DREF 的数据长度
+
+            // 初始化指针数组
+            for (int i = 0; i < numDrefs; ++i) {
+                values[i] = nullptr;
             }
-            // 离开作用域时，std::lock_guard 会自动解锁
+
+            // 调用 getDREFs 函数（注意参数顺序）
+            int result = getDREFs(sock, drefs, values, numDrefs, sizes);
+
+            // 错误处理
+            if (result < 0) {
+                sock = openUDP(IP);  // 重新连接
+            }
+            else {
+                // 解析数据（需严格对应 drefs 顺序）
+                if (values[0] && sizes[0] > 0)  sharedData.pitch = -values[0][0];
+                if (values[1] && sizes[1] > 0)  sharedData.roll = (-values[1][0]) * static_cast<float>(M_PI) / 180.0f;
+                if (values[2] && sizes[2] > 0)  sharedData.heightAM = values[2][0];
+                if (values[3] && sizes[3] > 0)  sharedData.airspeed = values[3][0];
+                if (values[4] && sizes[4] > 0)  sharedData.verticalSpeed = values[4][0];
+                if (values[5] && sizes[5] > 0)  sharedData.turn_rate = values[5][0];
+                if (values[6] && sizes[6] > 0)  sharedData.turn_rate2 = values[6][0];
+                if (values[7] && sizes[7] > 0)  sharedData.heading = values[7][0];
+                if (values[8] && sizes[8] > 0)  sharedData.vor1hdef = values[8][0];
+                if (values[9] && sizes[9] > 0)  sharedData.vor2hdef = values[9][0];
+                if (values[10] && sizes[10] > 0) sharedData.vor1dr = values[10][0];
+                if (values[11] && sizes[11] > 0) sharedData.vor2dr = values[11][0];
+                if (values[12] && sizes[12] > 0) sharedData.Oilc = values[12][0];
+                if (values[13] && sizes[13] > 0) sharedData.Oilp = values[13][0];
+                if (values[14] && sizes[14] > 0) sharedData.I = values[14][0];
+                if (values[15] && sizes[15] > 0) sharedData.pressure = values[15][0];
+                if (values[16] && sizes[16] > 0) sharedData.left = values[16][0];
+                if (values[17] && sizes[17] > 0) sharedData.right = values[17][0];
+                if (values[18] && sizes[18] > 0) sharedData.engine = values[18][0];
+            }
+
+            // 释放内存（假设值数组是 new[] 分配的）
+            for (int i = 0; i < numDrefs; ++i) {
+                if (values[i]) delete[] values[i];
+            }
+            delete[] values;
         }
-        // 适当的延时，避免过于频繁地获取数据
-        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
 }
 
