@@ -36,7 +36,7 @@ void xplaneDataThread() {
             getDREF(sock, "sim/cockpit/misc/vacuum", &sharedData.pressure, &sizedr2);//压力
             getDREF(sock, "sim/flightmodel/weight/m_fuel1", &sharedData.left, &sizefu1);//左侧燃油
             getDREF(sock, "sim/flightmodel/weight/m_fuel2", &sharedData.right, &sizefu2);//右侧燃油
-            getDREF(sock, "sim/flightmodel/engine/ENGN_FF_", &sharedData.engine, &sizeeng);//右侧燃油
+            getDREF(sock, "sim/flightmodel/engine/ENGN_FF_", &sharedData.engine, &sizeeng); // 燃油流量
             sharedData.pitch = -sharedData.pitch;
             sharedData.roll = (-sharedData.roll) * static_cast<float>(M_PI) / 180.0f;
             // 离开作用域时，std::lock_guard 会自动解锁

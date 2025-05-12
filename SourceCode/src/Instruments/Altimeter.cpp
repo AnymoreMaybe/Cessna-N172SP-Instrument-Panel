@@ -43,8 +43,9 @@ void drawAM(float x, float y, float r, float height) {
         current_heading = updateheadingAM(current_heading);//数据变化模拟
 
         ten_thousand(height, x, y, r);
-        thousand(height, x, y, r);
         hundred(height, x, y, r);
+        thousand(height, x, y, r);
+       
 
     //    getch();
     //}
