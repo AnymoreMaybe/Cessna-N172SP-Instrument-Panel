@@ -8,7 +8,7 @@ const double DIAL_RADIUS_BASE = 180.0;
 const double CENTER_X_BASE = 400.0;
 const double CENTER_Y_BASE = 300.0;
 
-void drawTFF(double centerX, double centerY, double dialRadius, double angle) {
+void drawTFF(double centerX, double centerY, double dialRadius, double engine) {
 
     //initgraph(800, 600);
     //setrendermode(RENDER_MANUAL);
@@ -24,7 +24,7 @@ void drawTFF(double centerX, double centerY, double dialRadius, double angle) {
     drawScaleFFI2(centerX, centerY, dialRadius);
     drawScaleFFI1(centerX, centerY, dialRadius);
     leftheadFFI(current_heading, centerX, centerY, dialRadius);
-    rightheadFFI(current_heading, centerX, centerY, dialRadius);
+    rightheadFFI(current_heading, centerX, centerY, dialRadius,engine);
 
     innerCircleFFI(centerX, centerY, dialRadius);//内圈
     buttonFFI(centerX, centerY, dialRadius);//两边黑黑的半圆
@@ -417,7 +417,7 @@ void leftheadFFI(double current_heading, double centerX, double centerY, double 
 }
 
 // 右边指针（参数化版本）
-void rightheadFFI(double current_heading, double centerX, double centerY, double dialRadius) {
+void rightheadFFI(double current_heading, double centerX, double centerY, double dialRadius,double engine) {
     ege_enable_aa(TRUE);
     // 比例常数（精确到小数点后6位）
     double CENTER_X = centerX;
@@ -433,7 +433,7 @@ void rightheadFFI(double current_heading, double centerX, double centerY, double
     const double baseY = CENTER_Y;
 
     // 角度计算（增加180度偏移）
-    const double angle = current_heading / 10.0 - 180.0;
+    const double angle = (engine*1311.5)*8.5-70 - 180.0;
     const double radian = angle * M_PI / 180.0;
 
     // 方向向量

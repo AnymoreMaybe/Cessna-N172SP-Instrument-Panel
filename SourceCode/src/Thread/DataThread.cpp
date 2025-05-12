@@ -1,25 +1,11 @@
-﻿
-// 全局共享数据实例的定义
-//AttitudeIndicatorData sharedAttitudeIndicatorData;
-//AltimeterData sharedAltimeterData;
-//AirspeedIndicatorData sharedAirspeedIndicatorData;
-//VerticalSpeedIndicatorData sharedVerticalSpeedIndicatorData;
-//TurnCoordinatorData sharedTurnCoordinatorData;
-//HeadingIndicatorData sharedHeadingIndicatorData;
-//Vor1Data sharedVor1Data;
-//Vor2Data sharedVor2Data;
-//MouseData sharedMouseData;
-//EngineData sharedEngineData;
-//ElectricalData sharedElectricalData;
-// 数据获取线程函数
-#include "Thread.h"//需要修改附加包含目录的内容
+﻿#include "Thread.h"//需要修改附加包含目录的内容
 #include "xplaneConnect.h" //插件的头文件
 
 //定义数据共享结构体
 DashboardData sharedData;
 
 // 数据传输变量（保持不变）
-int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1 = 1, sizefu2 = 1, sizeeng = 1;
+int sizepc = 1, sizeheight = 1, sizeas = 1, sizevs = 1, sizetr = 1, sizehg = 1, sizetr2 = 1, sizedf1 = 1, sizedf2 = 1, sizedr1 = 1, sizedr2 = 1, sizefu1=1, sizefu2=1,sizeeng=1;
 
 // 数据获取线程函数
 void xplaneDataThread() {
@@ -36,7 +22,7 @@ void xplaneDataThread() {
             getDREF(sock, "sim/flightmodel/position/phi", &sharedData.roll, &sizepc);
             getDREF(sock, "sim/cockpit2/gauges/indicators/altitude_ft_pilot", &sharedData.heightAM, &sizeheight);
             getDREF(sock, "sim/flightmodel/position/indicated_airspeed", &sharedData.airspeed, &sizeas);
-            getDREF(sock, "sim/flightmodel/velocity/vh_ind", &sharedData.verticalSpeed, &sizevs);
+            getDREF(sock, "sim/flightmodel/position/vh_ind_fpm", &sharedData.verticalSpeed, &sizevs);
             getDREF(sock, "sim/cockpit2/gauges/indicators/turn_rate_heading_deg_pilot", &sharedData.turn_rate, &sizetr);
             getDREF(sock, "sim/cockpit2/gauges/indicators/slip_deg", &sharedData.turn_rate2, &sizetr2);
             getDREF(sock, "sim/cockpit2/gauges/indicators/heading_electric_deg_mag_pilot", &sharedData.heading, &sizehg);
@@ -59,6 +45,7 @@ void xplaneDataThread() {
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
 }
+
 
 // 将未完成的版本注释
 //

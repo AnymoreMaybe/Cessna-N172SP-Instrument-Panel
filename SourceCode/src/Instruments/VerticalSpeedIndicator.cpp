@@ -20,8 +20,13 @@ void drawVS(int x0, int y0, int r0, double VerticalSpeed)
 	//setbkcolor(WHITE);
 	ege_enable_aa(true); //开启抗锯齿
 	settextjustify(LEFT_TEXT, TOP_TEXT);
-	double angle = VerticalSpeed;
-	double radin = angle * PI / 180;
+
+	if (VerticalSpeed > 2000)
+		VerticalSpeed = 2000;
+	if (VerticalSpeed < -2000)
+		VerticalSpeed = -2000;
+	double angle = VerticalSpeed/100*60/7;
+	double radin = angle * PI / 180 - PI;
 	VSscrew(x0, y0, r0 * 1.03);
 	//for (; is_run(); delay_fps(60)) {
 	//	cleardevice();

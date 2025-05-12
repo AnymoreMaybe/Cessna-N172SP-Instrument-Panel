@@ -5,7 +5,10 @@
 #include <vector>
 #include <chrono>
 #include "xplaneConnect.h" // 保留必要的头文件包含
-#define MYIP "127.0.0.1"
+
+#ifndef MYIP
+#define MYIP "10.83.75.189"
+#endif
 
 using namespace std;
 

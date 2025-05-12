@@ -6,7 +6,7 @@ const double DIAL_RADIUS_BASE = 180.0;
 const double CENTER_X_BASE = 400.0;
 const double CENTER_Y_BASE = 300.0;
 
-void drawFUI(double centerX, double centerY, double dialRadius, double left, double right) {
+void drawFUI(double centerX, double centerY, double dialRadius, double left,double right) {
     /*dialRadius = 100;
     centerX = 340;
     centerY = 330;*/
@@ -20,18 +20,18 @@ void drawFUI(double centerX, double centerY, double dialRadius, double left, dou
     //for (; is_run(); delay_fps(60))
     //{
     //    cleardevice();
-    current_heading = updateinputFQI(current_heading);//数据变化模拟
-    screwFQI(centerX, centerY, dialRadius);//螺丝
-    outerCircleFQI1(centerX, centerY, dialRadius);//外圈边框
-    drawScaleFQI2(centerX, centerY, dialRadius);
-    drawScaleFQI1(centerX, centerY, dialRadius);
-    leftheadFQI(current_heading, centerX, centerY, dialRadius, left);
-    rightheadFQI(current_heading, centerX, centerY, dialRadius, right);
+        current_heading = updateinputFQI(current_heading);//数据变化模拟
+        screwFQI(centerX, centerY, dialRadius);//螺丝
+        outerCircleFQI1(centerX, centerY, dialRadius);//外圈边框
+        drawScaleFQI2(centerX, centerY, dialRadius);
+        drawScaleFQI1(centerX, centerY, dialRadius);
+        leftheadFQI(current_heading, centerX, centerY, dialRadius,left);
+        rightheadFQI(current_heading, centerX, centerY, dialRadius,right);
 
-    innerCircleFQI1(centerX, centerY, dialRadius);//内圈
-    buttonFQI(centerX, centerY, dialRadius);//两边黑黑的半圆
+        innerCircleFQI1(centerX, centerY, dialRadius);//内圈
+        buttonFQI(centerX, centerY, dialRadius);//两边黑黑的半圆
 
-    drawnumbersFQI(centerX, centerY, dialRadius);//字母
+        drawnumbersFQI(centerX, centerY, dialRadius);//字母
 
 
 
@@ -411,7 +411,7 @@ void buttonFQI(double centerX, double centerY, double dialRadius) {
     floodfill(floodX2, floodY2, EGERGB(40, 40, 40));
 }
 // 左边指针（参数化版本）
-void leftheadFQI(double current_heading, double centerX, double centerY, double dialRadius, double left) {
+void leftheadFQI(double current_heading, double centerX, double centerY, double dialRadius,double left) {
     ege_enable_aa(TRUE);
     double CENTER_X = centerX;
     double CENTER_Y = centerY;
@@ -425,7 +425,7 @@ void leftheadFQI(double current_heading, double centerX, double centerY, double 
     const double baseY = CENTER_Y;
 
     // 角度计算
-    const double angle = 64 - (left / 2.744) * 5;
+    const double angle = 64-(left/2.744)*5;
     const double radian = angle * M_PI / 180.0;
 
     // 方向向量
@@ -459,7 +459,7 @@ void leftheadFQI(double current_heading, double centerX, double centerY, double 
 }
 
 // 右边指针（参数化版本）
-void rightheadFQI(double current_heading, double centerX, double centerY, double dialRadius, double right) {
+void rightheadFQI(double current_heading, double centerX, double centerY, double dialRadius,double right) {
     ege_enable_aa(TRUE);
     // 比例常数（精确到小数点后6位）
     double CENTER_X = centerX;

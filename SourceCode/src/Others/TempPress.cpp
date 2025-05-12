@@ -9,12 +9,29 @@ void drawOTP(double circle_x, double circle_y, double circle_r, double angle,dou
 //    initgraph(1200, 800, INIT_RENDERMANUAL);//手动渲染，避免闪烁
     ege_enable_aa(true);//抗锯齿
     //    setbkcolor(WHITE);//背景色白色
-
-
     {
-        angle = (angle - 173) * -7 * M_PI / 2025;
-        angle2 = (angle2 - 68) * 31 * M_PI / 5400;
+        if (angle < 75) {
+            angle = 75;
+        }
+
+        if (angle > 245) {
+            angle = 245;
+        }
+        if (angle2 < 0) {
+            angle2 = 60;
+        }
+
+        if (angle2 > 115) {
+            angle2 = 60;
+        }
+    }//限制范围
+    
+    {
+        angle = (angle - 175) * -5.4 * M_PI / 2025;
+        angle2 = (angle2 - 60) * 24 * M_PI / 5400;
     }//转换公式
+
+    
 
     g3(circle_x, circle_y, circle_r);//图形
     leftzhizhen1(circle_x, circle_y, circle_r, angle);//左指针

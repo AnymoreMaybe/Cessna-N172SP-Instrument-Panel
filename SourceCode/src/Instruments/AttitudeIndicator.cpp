@@ -310,7 +310,7 @@ void drawAT(int x0, int y0, float r, float pitch, float roll) {
     setlinewidth(get_scaled_linewidth(60));
     setlinecolor(EGEARGB(255, 107, 173, 205));
     ege_arc(get_scaled_x(-original_radius + 60) + delayx, get_scaled_y(-original_radius + 60) + delayy,
-        get_scaled_size_x((original_radius - 60) * 2), get_scaled_size_y((original_radius - 60) * 2), 180 + angle1, 360);
+        get_scaled_size_x((original_radius - 60) * 2), get_scaled_size_y((original_radius - 60) * 2), 180 + angle1, 180);
 
 
     ege_enable_aa(TRUE);
