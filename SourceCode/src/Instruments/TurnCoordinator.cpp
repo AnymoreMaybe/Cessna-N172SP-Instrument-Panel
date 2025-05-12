@@ -68,9 +68,14 @@ void drawTC(double x0, double y0, double r,double turn_rate, double turn_rate2)
         //    ege_arc(circle_x - circle_r * 5 / 6, circle_y - circle_r * 6.8 / 27, circle_r * 10 / 6, circle_r * 16 / 27, 22, 136);//白色反光
         //}//小球
 
-
+        if (turn_rate2  > 8) {
+            turn_rate2 = 8;
+        }
+        if (turn_rate2 < -8) {
+            turn_rate2 = -8;
+        }
         turn_rate2 = (turn_rate2 * 3 + 90) * M_PI / 180;
-        rightellipse(circle_x, circle_y, circle_r, turn_rate2);
+        rightellipse(circle_x, circle_y, circle_r, turn_rate2);//小球
        /* turn_rate *= 0.6;*/
 
         if (turn_rate > -70 && turn_rate < 70) {

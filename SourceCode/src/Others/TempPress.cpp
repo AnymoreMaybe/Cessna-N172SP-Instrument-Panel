@@ -17,12 +17,13 @@ void drawOTP(double circle_x, double circle_y, double circle_r, double angle,dou
         if (angle > 245) {
             angle = 245;
         }
+
         if (angle2 < 0) {
-            angle2 = 60;
+            angle2 = 0;
         }
 
         if (angle2 > 115) {
-            angle2 = 60;
+            angle2 = 115;
         }
     }//限制范围
     
