@@ -5,7 +5,7 @@
 #include <cmath>
 #include <stdio.h>
 
-void drawPHI(int x0, int y0, int r0, double angle);
+void drawPHI(int x0, int y0, int r0, double engineRPM);
 void draw_frameworkPHI();
 void draw_pointerPHI(double radin);
 void draw_kuangPHI();

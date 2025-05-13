@@ -7,7 +7,7 @@
 #include "xplaneConnect.h" // 保留必要的头文件包含
 
 #ifndef MYIP
-#define MYIP "127.0.0.1"
+#define MYIP "10.83.104.49"
 #endif
 
 using namespace std;
@@ -29,6 +29,7 @@ struct DashboardData {
     float Oilc, Oilp;//油温油压
     float I, pressure;//电流，压力
     float left, right, engine;//左侧右侧油箱，燃油速度
+    float engineRPM;//转速表转速
 };
 
 extern DashboardData sharedData;  // 声明全局共享数据

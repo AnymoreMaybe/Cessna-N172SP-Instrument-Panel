@@ -20,10 +20,9 @@ extern "C" {
 #include <thread>
 #include <windows.h>
 
-//void drefThreadFunction(XPCSocket sock, float* vor1hdef, int* sizedf1, float* vor1dr, int* sizedr1) {
-//    getDREF(sock, "sim/cockpit/radios/nav1_hdef_dot", vor1hdef, sizedf1);
-//    getDREF(sock, "sim/cockpit/radios/nav1_fromto", vor1dr, sizedr1);
-//}
+void drefThreadFunction(XPCSocket sock, float* engineRPM, int* sizeeng) {
+    getDREF(sock, "sim/flightmodel/engine/ENGN_tacrad", engineRPM, sizeeng);//转速表
+}
 
 int main()
 {
@@ -40,8 +39,8 @@ int main()
 
     const char* IP = MYIP;      //IP Address of computer running X-Plane
     XPCSocket sock = openUDP(IP);
-    //float vor1hdef = 0, vor1dr = 0;
-    //int sizedf1 = 1, sizedr1;
+    float engineRPM = 0;
+    int sizeeng = 1;
 
 
     float scale = 1.0f; // 缩放比例变量
@@ -53,8 +52,8 @@ int main()
     for (; is_run(); delay_fps(60)) {
         cleardevice();
         setbkcolor(EGEARGB(255, 105, 103, 101));
-        //std::thread drefThread(drefThreadFunction, sock, &vor1hdef, &sizedf1, &vor1dr, &sizedr1);
-        //drefThread.join();
+        std::thread drefThread(drefThreadFunction, sock, &engineRPM, &sizeeng);
+        drefThread.join();
 
         // 处理所有鼠标消息
         while (mousemsg()) {
@@ -89,7 +88,7 @@ int main()
         // 修改绘制位置（添加偏移量）
         drawPHI(newWidth / 2.0f - offsetX,
             newHeight / 2.0f - offsetY,
-            newHeight * 0.4f * scale, 0);
+            newHeight * 0.4f * scale, engineRPM);
 
     }
     getch();

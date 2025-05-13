@@ -8,7 +8,7 @@ static int Y = 3 * r; //窗口宽
 static int x = 2 * r;//盘的横坐标
 static int y = 8 * r / 5; //盘的纵坐标
 
-void drawPHI(int x0, int y0, int r0, double angle)
+void drawPHI(int x0, int y0, int r0, double engineRPM)
 {
 	//setinitmode(0, x, y);//(0,x,y)
 	//setcaption("转速表");//窗口名称
@@ -18,7 +18,8 @@ void drawPHI(int x0, int y0, int r0, double angle)
 	y = y0;
 	r = r0;
 	ege_enable_aa(true); //开启抗锯齿
-	double radin = angle * PI / 180;
+	double angle = engineRPM - 10;
+	double radin = (engineRPM/10*260/35) * PI / 180 - PI*5/4;
 	//for (; is_run(); delay_fps(30)) {
 	//	cleardevice();
 	settextjustify(LEFT_TEXT, TOP_TEXT);

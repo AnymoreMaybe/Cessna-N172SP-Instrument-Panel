@@ -85,7 +85,7 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
             
             // PHI 仪表(引擎转速表)
             auto [phi_x, phi_y, phi_size] = calcInstrumentParams(1763.0f, 1248.0f, 171.0f);
-            drawPHI(phi_x, phi_y, phi_size, 0);
+            drawPHI(phi_x, phi_y, phi_size, sharedData.engineRPM);
 
             // 左侧仪表
             // FUI(油量表)
