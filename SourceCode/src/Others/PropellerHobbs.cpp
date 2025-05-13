@@ -18,8 +18,8 @@ void drawPHI(int x0, int y0, int r0, double engineRPM)
 	y = y0;
 	r = r0;
 	ege_enable_aa(true); //开启抗锯齿
-	double angle = engineRPM - 10;
-	double radin = (engineRPM/10*260/35) * PI / 180 - PI*5/4;
+	double angle = engineRPM - 13;
+	double radin = (angle /10*260/35) * PI / 180 - PI*5/4;
 	//for (; is_run(); delay_fps(30)) {
 	//	cleardevice();
 	settextjustify(LEFT_TEXT, TOP_TEXT);
