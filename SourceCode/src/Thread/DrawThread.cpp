@@ -33,7 +33,7 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
                     rightButtonDown = msg.is_down() ? true : (msg.is_up() ? false : rightButtonDown);
                 }
                 if (rightButtonDown && msg.is_wheel()) {
-                    myscale = std::clamp(myscale + msg.wheel * 0.001f, 0.9f, 10.0f); // 规定缩放倍数为0.9f-10.0f
+                    myscale = std::clamp(myscale + msg.wheel * 0.002f, 0.9f, 10.0f); // 规定缩放倍数为0.9f-10.0f
                 }
 
             }
