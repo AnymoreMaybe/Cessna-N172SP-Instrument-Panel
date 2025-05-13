@@ -7,7 +7,7 @@
 #include "xplaneConnect.h" // 保留必要的头文件包含
 
 #ifndef MYIP
-#define MYIP "10.83.104.49"
+#define MYIP "10.83.105.104"
 #endif
 
 using namespace std;

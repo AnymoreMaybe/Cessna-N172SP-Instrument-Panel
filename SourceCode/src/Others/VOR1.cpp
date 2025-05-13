@@ -360,13 +360,13 @@ void drawVOR1(double x0, double y0, double r, double dot,int VOR1DR,double vdf)
     ege_fillcircle(width / 2 - radius * 0.0104166, height / 2 - radius * 0.130208, radius * 0.018229);//2 25 3.5
     ege_fillcircle(width / 2 - radius * 0.0104166, height / 2 - radius * 0.255208, radius * 0.018229);// 2 49 3.5
 
-    //线 
-    setlinewidth(radius * 0.03125);//6
-    ege_line(width / 2 - radius * 0.53125, height / 2, width / 2 + radius * 0.53125, height / 2);//102 102
-    setlinewidth(radius * 0.0052083333);//1
-    setcolor(EGERGB(67, 65, 60));
-    ege_line(width / 2 - radius * 0.53125, height / 2 + radius * 0.015625, width / 2 + radius * 0.53125, height / 2 + radius * 0.015625);//102 3 102 3
-    ege_line(width / 2 - radius * 0.53125, height / 2 - radius * 0.015625, width / 2 + radius * 0.53125, height / 2 - radius * 0.015625);
+    ////线 
+    //setlinewidth(radius * 0.03125);//6
+    //ege_line(width / 2 - radius * 0.53125, height / 2, width / 2 + radius * 0.53125, height / 2);//102 102
+    //setlinewidth(radius * 0.0052083333);//1
+    //setcolor(EGERGB(67, 65, 60));
+    //ege_line(width / 2 - radius * 0.53125, height / 2 + radius * 0.015625, width / 2 + radius * 0.53125, height / 2 + radius * 0.015625);//102 3 102 3
+    //ege_line(width / 2 - radius * 0.53125, height / 2 - radius * 0.015625, width / 2 + radius * 0.53125, height / 2 - radius * 0.015625);
 
 
     //setcolor(EGERGB(160, 160, 160));
