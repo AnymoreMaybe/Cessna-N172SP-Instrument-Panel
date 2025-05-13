@@ -433,8 +433,20 @@ void rightheadFFI(double current_heading, double centerX, double centerY, double
     const double baseY = CENTER_Y;
 
     // 角度计算（增加180度偏移）
-    const double angle = (engine*1311.5)*8.5-70 - 180.0;
-    const double radian = angle * M_PI / 180.0;
+    
+      engine = (engine * 1311.5);//单位换算至加仑与表对应
+      
+          if (engine < 0) {
+              engine = 0;
+          }
+          if (engine > 19) {
+              engine = 19;
+          }//加锁
+      double radian;
+      radian = (engine - 11.5) * 8.5 * M_PI / 180 + M_PI;
+
+    //const double angle = (engine*1311.5)*8.5-70 - 180.0;
+    //const double radian = angle * M_PI / 180.0;
 
     // 方向向量
     const double dirX = cos(radian);
