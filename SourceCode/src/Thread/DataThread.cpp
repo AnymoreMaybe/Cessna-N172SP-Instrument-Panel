@@ -31,16 +31,17 @@ void xplaneDataThread() {
         "sim/flightmodel/weight/m_fuel1",          // left
         "sim/flightmodel/weight/m_fuel2",          // right
         "sim/flightmodel/engine/ENGN_FF_",         // engine
-        "sim/cockpit/radios/nav1_vdef_dot"         // vor1vdf
+        "sim/cockpit/radios/nav1_vdef_dot",         // vor1vdf
+        "sim/flightmodel/engine/ENGN_tacrad"// engineRMB
     };
 
-    float* values[20];
+    float* values[21];
 
-    unsigned char count = 20;
+    unsigned char count = 21;
 
-    int sizes[20];
+    int sizes[21];
 
-    for (int i = 0; i < 20; i++)
+    for (int i = 0; i < 21; i++)
     {
         sizes[i] = 1;
         values[i] = (float*)malloc(1 * sizeof(float));
@@ -79,6 +80,7 @@ void xplaneDataThread() {
                 sharedData.right = values[17][0];
                 sharedData.engine = values[18][0];
                 sharedData.vor1vdf = values[19][0];
+                sharedData.engineRPM = values[20][0];
             }
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(5));
