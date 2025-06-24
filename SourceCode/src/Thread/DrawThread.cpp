@@ -1,7 +1,7 @@
 ﻿#include "Thread.h"
 #include "newWindow.h"
 #include "HomePage.h"
-
+//#define _CRT_SECURE_NO_WARNINGS
 // 全局互斥锁，用于保护共享数据
 std::mutex sharedDataMutex;
 
@@ -144,6 +144,13 @@ void drawingThread(int width, int height, PIMAGE homepage, float scale, int offs
             else {
                 isClickHandled = false;      // 松开时重置状态
             }
+
+            // 绘制FPS信息（必须在主线程）
+            setfont(30, 0, "Tahoma");
+            char fps_info[64];
+            sprintf_s(fps_info, "FPS: %.1f", getfps());
+            setcolor(EGERGB(255, 255, 255));
+            outtextxy(100, 10, fps_info);
 
             delimage(temp_homepage);
         }

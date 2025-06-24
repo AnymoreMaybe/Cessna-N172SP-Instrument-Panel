@@ -1,5 +1,5 @@
-﻿#include "Thread.h"
-#include "xplaneConnect.h"
+﻿#include "xplaneConnect.h"
+#include "Thread.h"
 #ifndef WIN32
 #include <Windows.h>
 #endif 
@@ -23,6 +23,8 @@ using namespace std;
 
 int main()
 {
+
+
     int height, width;
     // 禁用系统DPI缩放，获取物理分辨率
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_SYSTEM_AWARE);
@@ -71,6 +73,7 @@ int main()
     // 等待数据获取线程和绘制线程结束
     dataThread.join();
     drawThread.join();
+
 
     // 按顺序释放资源
     delimage(homepage);

@@ -521,7 +521,7 @@ void drawAT(int x0, int y0, float r, float pitch, float roll) {
         get_scaled_size_x(40 * 2), get_scaled_size_y(40 * 2), 0, 180);
 
     setbkmode(TRANSPARENT);
-    setfont((int)(25 * scale_y), 0, "Arial Narrow");
+    setfont((int)(15 * scale_y), 0, "CAAC_Num&Let_NSS-Small");
     settextjustify(CENTER_TEXT, CENTER_TEXT);
     setcolor(WHITE);
     ege_outtextxy(get_scaled_x(0) + delayx, get_scaled_y(120 - 10) + delayy, "VACUUM");
